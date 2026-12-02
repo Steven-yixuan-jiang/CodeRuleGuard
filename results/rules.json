@@ -1,0 +1,4797 @@
+[
+  {
+    "rule_id": "CRG-001",
+    "repository_id": "fastapi",
+    "repository": "https://github.com/fastapi/fastapi",
+    "commit": "a3260d49e97b0072c4c0c161d9f63cc3826584b5",
+    "scope": "tests",
+    "entity_kind": "module",
+    "name_token": null,
+    "requires": [
+      "call:TestClient"
+    ],
+    "consequent": "call:FastAPI",
+    "category": "call",
+    "support_count": 93,
+    "applicable_count": 93,
+    "confidence": 1.0,
+    "global_confidence": 0.272931,
+    "lift": 3.663934,
+    "validation_support_count": 39,
+    "validation_applicable_count": 40,
+    "validation_confidence": 0.975,
+    "validation_wilson_lower_bound": 0.871183,
+    "generalization_stability": 0.975,
+    "project_support_count": 122,
+    "project_applicable_count": 447,
+    "project_confidence": 0.272931,
+    "other_project_support_count": 0,
+    "other_project_applicable_count": 470,
+    "other_project_confidence": 0.0,
+    "project_specificity": 129.300668,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 11.159127,
+    "rule_en": "Within `tests`, modules that already call `TestClient` should call `FastAPI`.",
+    "rule_zh": "在 `tests` 范围内，已经调用 `TestClient`的模块应调用 `FastAPI`。",
+    "evidence": [
+      {
+        "file": "tests/test_additional_properties.py",
+        "line": 6,
+        "entity_kind": "module",
+        "entity_name": "test_additional_properties"
+      },
+      {
+        "file": "tests/test_additional_properties_bool.py",
+        "line": 15,
+        "entity_kind": "module",
+        "entity_name": "test_additional_properties_bool"
+      },
+      {
+        "file": "tests/test_additional_response_extra.py",
+        "line": 9,
+        "entity_kind": "module",
+        "entity_name": "test_additional_response_extra"
+      },
+      {
+        "file": "tests/test_additional_responses_bad.py",
+        "line": 5,
+        "entity_kind": "module",
+        "entity_name": "test_additional_responses_bad"
+      },
+      {
+        "file": "tests/test_additional_responses_router.py",
+        "line": 11,
+        "entity_kind": "module",
+        "entity_name": "test_additional_responses_router"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": [
+      "fastapi:tests:module:name=*:requires=call:FastAPI->call:TestClient"
+    ]
+  },
+  {
+    "rule_id": "CRG-002",
+    "repository_id": "fastapi",
+    "repository": "https://github.com/fastapi/fastapi",
+    "commit": "a3260d49e97b0072c4c0c161d9f63cc3826584b5",
+    "scope": "tests/test_request_params/test_form",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:client.post"
+    ],
+    "consequent": "call:TestClient",
+    "category": "call",
+    "support_count": 74,
+    "applicable_count": 74,
+    "confidence": 1.0,
+    "global_confidence": 0.215197,
+    "lift": 4.6469,
+    "validation_support_count": 12,
+    "validation_applicable_count": 12,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.757499,
+    "generalization_stability": 1.0,
+    "project_support_count": 742,
+    "project_applicable_count": 3448,
+    "project_confidence": 0.215197,
+    "other_project_support_count": 0,
+    "other_project_applicable_count": 9809,
+    "other_project_confidence": 0.0,
+    "project_specificity": 2112.91971,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 10.146817,
+    "rule_en": "Within `tests/test_request_params/test_form`, functions that already call `client.post` should call `TestClient`.",
+    "rule_zh": "在 `tests/test_request_params/test_form` 范围内，已经调用 `client.post`的函数应调用 `TestClient`。",
+    "evidence": [
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 36,
+        "entity_kind": "function",
+        "entity_name": "test_empty_string_uses_default"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 68,
+        "entity_kind": "function",
+        "entity_name": "test_empty_integer_uses_default"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 100,
+        "entity_kind": "function",
+        "entity_name": "test_empty_required_string_is_missing"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 131,
+        "entity_kind": "function",
+        "entity_name": "test_empty_required_integer_is_missing"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 161,
+        "entity_kind": "function",
+        "entity_name": "test_empty_form_model_value_uses_default_factory"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": [
+      "fastapi:tests/test_request_params/test_form:function:name=*:requires=call:TestClient->call:client.post"
+    ]
+  },
+  {
+    "rule_id": "CRG-003",
+    "repository_id": "fastapi",
+    "repository": "https://github.com/fastapi/fastapi",
+    "commit": "a3260d49e97b0072c4c0c161d9f63cc3826584b5",
+    "scope": "tests/test_request_params/test_form",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:response.json"
+    ],
+    "consequent": "call:TestClient",
+    "category": "call",
+    "support_count": 74,
+    "applicable_count": 74,
+    "confidence": 1.0,
+    "global_confidence": 0.215197,
+    "lift": 4.6469,
+    "validation_support_count": 12,
+    "validation_applicable_count": 12,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.757499,
+    "generalization_stability": 1.0,
+    "project_support_count": 742,
+    "project_applicable_count": 3448,
+    "project_confidence": 0.215197,
+    "other_project_support_count": 0,
+    "other_project_applicable_count": 9809,
+    "other_project_confidence": 0.0,
+    "project_specificity": 2112.91971,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 10.146817,
+    "rule_en": "Within `tests/test_request_params/test_form`, functions that already call `response.json` should call `TestClient`.",
+    "rule_zh": "在 `tests/test_request_params/test_form` 范围内，已经调用 `response.json`的函数应调用 `TestClient`。",
+    "evidence": [
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 36,
+        "entity_kind": "function",
+        "entity_name": "test_empty_string_uses_default"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 68,
+        "entity_kind": "function",
+        "entity_name": "test_empty_integer_uses_default"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 100,
+        "entity_kind": "function",
+        "entity_name": "test_empty_required_string_is_missing"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 131,
+        "entity_kind": "function",
+        "entity_name": "test_empty_required_integer_is_missing"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 161,
+        "entity_kind": "function",
+        "entity_name": "test_empty_form_model_value_uses_default_factory"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": [
+      "fastapi:tests/test_request_params/test_form:function:name=*:requires=call:TestClient->call:response.json"
+    ]
+  },
+  {
+    "rule_id": "CRG-004",
+    "repository_id": "fastapi",
+    "repository": "https://github.com/fastapi/fastapi",
+    "commit": "a3260d49e97b0072c4c0c161d9f63cc3826584b5",
+    "scope": "tests/test_request_params/test_form",
+    "entity_kind": "function",
+    "name_token": "read",
+    "requires": [],
+    "consequent": "decorator:app.post",
+    "category": "decorator",
+    "support_count": 87,
+    "applicable_count": 87,
+    "confidence": 1.0,
+    "global_confidence": 0.089617,
+    "lift": 11.158576,
+    "validation_support_count": 8,
+    "validation_applicable_count": 8,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.675584,
+    "generalization_stability": 1.0,
+    "project_support_count": 309,
+    "project_applicable_count": 3448,
+    "project_confidence": 0.089617,
+    "other_project_support_count": 1,
+    "other_project_applicable_count": 9809,
+    "other_project_confidence": 0.000102,
+    "project_specificity": 440.784058,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 10.140672,
+    "rule_en": "Within `tests/test_request_params/test_form`, functions whose names contain `read` should use the `app.post` decorator.",
+    "rule_zh": "在 `tests/test_request_params/test_form` 范围内，名称包含 `read` 的函数应使用 `app.post` 装饰器。",
+    "evidence": [
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 28,
+        "entity_kind": "function",
+        "entity_name": "read_parameter"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 32,
+        "entity_kind": "function",
+        "entity_name": "read_model"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 60,
+        "entity_kind": "function",
+        "entity_name": "read_parameter"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 64,
+        "entity_kind": "function",
+        "entity_name": "read_model"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 92,
+        "entity_kind": "function",
+        "entity_name": "read_parameter"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-005",
+    "repository_id": "fastapi",
+    "repository": "https://github.com/fastapi/fastapi",
+    "commit": "a3260d49e97b0072c4c0c161d9f63cc3826584b5",
+    "scope": "tests",
+    "entity_kind": "module",
+    "name_token": null,
+    "requires": [],
+    "consequent": "import:fastapi",
+    "category": "import",
+    "support_count": 139,
+    "applicable_count": 141,
+    "confidence": 0.985816,
+    "global_confidence": 0.727069,
+    "lift": 1.355876,
+    "validation_support_count": 59,
+    "validation_applicable_count": 59,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.938869,
+    "generalization_stability": 0.985816,
+    "project_support_count": 325,
+    "project_applicable_count": 447,
+    "project_confidence": 0.727069,
+    "other_project_support_count": 0,
+    "other_project_applicable_count": 470,
+    "other_project_confidence": 0.0,
+    "project_specificity": 342.699332,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 9.798917,
+    "rule_en": "Within `tests`, modules should import `fastapi`.",
+    "rule_zh": "在 `tests` 范围内，模块应导入 `fastapi`。",
+    "evidence": [
+      {
+        "file": "tests/main.py",
+        "line": 3,
+        "entity_kind": "module",
+        "entity_name": "main"
+      },
+      {
+        "file": "tests/test_additional_properties.py",
+        "line": 1,
+        "entity_kind": "module",
+        "entity_name": "test_additional_properties"
+      },
+      {
+        "file": "tests/test_additional_properties_bool.py",
+        "line": 1,
+        "entity_kind": "module",
+        "entity_name": "test_additional_properties_bool"
+      },
+      {
+        "file": "tests/test_additional_response_extra.py",
+        "line": 1,
+        "entity_kind": "module",
+        "entity_name": "test_additional_response_extra"
+      },
+      {
+        "file": "tests/test_additional_responses_bad.py",
+        "line": 2,
+        "entity_kind": "module",
+        "entity_name": "test_additional_responses_bad"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": [
+      "fastapi:tests:module:name=*:requires=call:APIRouter->import:fastapi",
+      "fastapi:tests:module:name=*:requires=call:FastAPI->import:fastapi",
+      "fastapi:tests:module:name=*:requires=call:TestClient->import:fastapi",
+      "fastapi:tests:module:name=*:requires=call:app.include_router->import:fastapi",
+      "fastapi:tests:module:name=*:requires=import:inline_snapshot->import:fastapi",
+      "fastapi:tests:module:name=*:requires=import:pydantic->import:fastapi",
+      "fastapi:tests:module:name=*:requires=import:pytest->import:fastapi",
+      "fastapi:tests:module:name=*:requires=import:starlette->import:fastapi",
+      "fastapi:tests:module:name=additional:requires=*->import:fastapi",
+      "fastapi:tests:module:name=class:requires=*->import:fastapi",
+      "fastapi:tests:module:name=dependency:requires=*->import:fastapi",
+      "fastapi:tests:module:name=description:requires=*->import:fastapi",
+      "fastapi:tests:module:name=http:requires=*->import:fastapi",
+      "fastapi:tests:module:name=param:requires=*->import:fastapi",
+      "fastapi:tests:module:name=response:requires=*->import:fastapi",
+      "fastapi:tests:module:name=responses:requires=*->import:fastapi",
+      "fastapi:tests:module:name=router:requires=*->import:fastapi",
+      "fastapi:tests:module:name=schema:requires=*->import:fastapi",
+      "fastapi:tests:module:name=security:requires=*->import:fastapi",
+      "fastapi:tests:module:name=type:requires=*->import:fastapi"
+    ]
+  },
+  {
+    "rule_id": "CRG-006",
+    "repository_id": "fastapi",
+    "repository": "https://github.com/fastapi/fastapi",
+    "commit": "a3260d49e97b0072c4c0c161d9f63cc3826584b5",
+    "scope": "fastapi",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [],
+    "consequent": "annotation",
+    "category": "annotation",
+    "support_count": 53,
+    "applicable_count": 53,
+    "confidence": 1.0,
+    "global_confidence": 0.62384,
+    "lift": 1.602975,
+    "validation_support_count": 197,
+    "validation_applicable_count": 197,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.980872,
+    "generalization_stability": 1.0,
+    "project_support_count": 2151,
+    "project_applicable_count": 3448,
+    "project_confidence": 0.62384,
+    "other_project_support_count": 6521,
+    "other_project_applicable_count": 9809,
+    "other_project_confidence": 0.664798,
+    "project_specificity": 0.93833,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 9.398093,
+    "rule_en": "Within `fastapi`, functions should retain parameter or return type annotations.",
+    "rule_zh": "在 `fastapi` 范围内，函数应保留参数或返回值类型标注。",
+    "evidence": [
+      {
+        "file": "fastapi/background.py",
+        "line": 41,
+        "entity_kind": "function",
+        "entity_name": "add_task"
+      },
+      {
+        "file": "fastapi/background.py",
+        "line": 64,
+        "entity_kind": "function",
+        "entity_name": "__call__"
+      },
+      {
+        "file": "fastapi/cli.py",
+        "line": 8,
+        "entity_kind": "function",
+        "entity_name": "main"
+      },
+      {
+        "file": "fastapi/concurrency.py",
+        "line": 25,
+        "entity_kind": "function",
+        "entity_name": "contextmanager_in_threadpool"
+      },
+      {
+        "file": "fastapi/concurrency.py",
+        "line": 57,
+        "entity_kind": "function",
+        "entity_name": "_asynccontextmanager_with_shielded_exit"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": [
+      "fastapi:fastapi:function:name=*:requires=async->annotation",
+      "fastapi:fastapi:function:name=*:requires=call:isinstance->annotation",
+      "fastapi:fastapi:function:name=*:requires=call:super->annotation"
+    ]
+  },
+  {
+    "rule_id": "CRG-007",
+    "repository_id": "fastapi",
+    "repository": "https://github.com/fastapi/fastapi",
+    "commit": "a3260d49e97b0072c4c0c161d9f63cc3826584b5",
+    "scope": "tests/test_request_params/test_form",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:TestClient"
+    ],
+    "consequent": "decorator:pytest.mark.parametrize",
+    "category": "decorator",
+    "support_count": 71,
+    "applicable_count": 74,
+    "confidence": 0.959459,
+    "global_confidence": 0.154292,
+    "lift": 6.218452,
+    "validation_support_count": 12,
+    "validation_applicable_count": 12,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.757499,
+    "generalization_stability": 0.959459,
+    "project_support_count": 532,
+    "project_applicable_count": 3448,
+    "project_confidence": 0.154292,
+    "other_project_support_count": 759,
+    "other_project_applicable_count": 9809,
+    "other_project_confidence": 0.077378,
+    "project_specificity": 1.994379,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 9.127994,
+    "rule_en": "Within `tests/test_request_params/test_form`, functions that already call `TestClient` should use the `pytest.mark.parametrize` decorator.",
+    "rule_zh": "在 `tests/test_request_params/test_form` 范围内，已经调用 `TestClient`的函数应使用 `pytest.mark.parametrize` 装饰器。",
+    "evidence": [
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 19,
+        "entity_kind": "function",
+        "entity_name": "test_empty_string_uses_default"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 51,
+        "entity_kind": "function",
+        "entity_name": "test_empty_integer_uses_default"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 83,
+        "entity_kind": "function",
+        "entity_name": "test_empty_required_string_is_missing"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 114,
+        "entity_kind": "function",
+        "entity_name": "test_empty_required_integer_is_missing"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 145,
+        "entity_kind": "function",
+        "entity_name": "test_empty_form_model_value_uses_default_factory"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": [
+      "fastapi:tests/test_request_params/test_form:function:name=*:requires=decorator:pytest.mark.parametrize->call:TestClient"
+    ]
+  },
+  {
+    "rule_id": "CRG-008",
+    "repository_id": "fastapi",
+    "repository": "https://github.com/fastapi/fastapi",
+    "commit": "a3260d49e97b0072c4c0c161d9f63cc3826584b5",
+    "scope": "tests/test_request_params/test_form",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:client.post"
+    ],
+    "consequent": "decorator:pytest.mark.parametrize",
+    "category": "decorator",
+    "support_count": 71,
+    "applicable_count": 74,
+    "confidence": 0.959459,
+    "global_confidence": 0.154292,
+    "lift": 6.218452,
+    "validation_support_count": 12,
+    "validation_applicable_count": 12,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.757499,
+    "generalization_stability": 0.959459,
+    "project_support_count": 532,
+    "project_applicable_count": 3448,
+    "project_confidence": 0.154292,
+    "other_project_support_count": 759,
+    "other_project_applicable_count": 9809,
+    "other_project_confidence": 0.077378,
+    "project_specificity": 1.994379,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 9.127994,
+    "rule_en": "Within `tests/test_request_params/test_form`, functions that already call `client.post` should use the `pytest.mark.parametrize` decorator.",
+    "rule_zh": "在 `tests/test_request_params/test_form` 范围内，已经调用 `client.post`的函数应使用 `pytest.mark.parametrize` 装饰器。",
+    "evidence": [
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 19,
+        "entity_kind": "function",
+        "entity_name": "test_empty_string_uses_default"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 51,
+        "entity_kind": "function",
+        "entity_name": "test_empty_integer_uses_default"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 83,
+        "entity_kind": "function",
+        "entity_name": "test_empty_required_string_is_missing"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 114,
+        "entity_kind": "function",
+        "entity_name": "test_empty_required_integer_is_missing"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 145,
+        "entity_kind": "function",
+        "entity_name": "test_empty_form_model_value_uses_default_factory"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": [
+      "fastapi:tests/test_request_params/test_form:function:name=*:requires=decorator:pytest.mark.parametrize->call:client.post"
+    ]
+  },
+  {
+    "rule_id": "CRG-009",
+    "repository_id": "fastapi",
+    "repository": "https://github.com/fastapi/fastapi",
+    "commit": "a3260d49e97b0072c4c0c161d9f63cc3826584b5",
+    "scope": "tests",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "decorator:app.post"
+    ],
+    "consequent": "annotation",
+    "category": "annotation",
+    "support_count": 96,
+    "applicable_count": 96,
+    "confidence": 1.0,
+    "global_confidence": 0.62384,
+    "lift": 1.602975,
+    "validation_support_count": 83,
+    "validation_applicable_count": 83,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.955763,
+    "generalization_stability": 1.0,
+    "project_support_count": 2151,
+    "project_applicable_count": 3448,
+    "project_confidence": 0.62384,
+    "other_project_support_count": 6521,
+    "other_project_applicable_count": 9809,
+    "other_project_confidence": 0.664798,
+    "project_specificity": 0.93833,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 8.748568,
+    "rule_en": "Within `tests`, functions that already use the `app.post` decorator should retain parameter or return type annotations.",
+    "rule_zh": "在 `tests` 范围内，已经使用 `app.post` 装饰器的函数应保留参数或返回值类型标注。",
+    "evidence": [
+      {
+        "file": "tests/test_additional_properties.py",
+        "line": 14,
+        "entity_kind": "function",
+        "entity_name": "foo"
+      },
+      {
+        "file": "tests/test_additional_properties_bool.py",
+        "line": 19,
+        "entity_kind": "function",
+        "entity_name": "post"
+      },
+      {
+        "file": "tests/test_body_alias_choices.py",
+        "line": 13,
+        "entity_kind": "function",
+        "entity_name": "read_embedded"
+      },
+      {
+        "file": "tests/test_body_alias_choices.py",
+        "line": 27,
+        "entity_kind": "function",
+        "entity_name": "read_multiple"
+      },
+      {
+        "file": "tests/test_body_alias_choices.py",
+        "line": 164,
+        "entity_kind": "function",
+        "entity_name": "read"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-010",
+    "repository_id": "fastapi",
+    "repository": "https://github.com/fastapi/fastapi",
+    "commit": "a3260d49e97b0072c4c0c161d9f63cc3826584b5",
+    "scope": "tests",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:websocket.accept"
+    ],
+    "consequent": "async",
+    "category": "async",
+    "support_count": 20,
+    "applicable_count": 20,
+    "confidence": 1.0,
+    "global_confidence": 0.146462,
+    "lift": 6.827723,
+    "validation_support_count": 7,
+    "validation_applicable_count": 7,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.645661,
+    "generalization_stability": 1.0,
+    "project_support_count": 505,
+    "project_applicable_count": 3448,
+    "project_confidence": 0.146462,
+    "other_project_support_count": 158,
+    "other_project_applicable_count": 9809,
+    "other_project_confidence": 0.016108,
+    "project_specificity": 9.049979,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 6.800665,
+    "rule_en": "Within `tests`, functions that already call `websocket.accept` should use `async def`.",
+    "rule_zh": "在 `tests` 范围内，已经调用 `websocket.accept`的函数应使用 `async def`。",
+    "evidence": [
+      {
+        "file": "tests/test_dependency_after_yield_websockets.py",
+        "line": 50,
+        "entity_kind": "function",
+        "entity_name": "websocket_endpoint"
+      },
+      {
+        "file": "tests/test_dependency_after_yield_websockets.py",
+        "line": 57,
+        "entity_kind": "function",
+        "entity_name": "websocket_endpoint_broken"
+      },
+      {
+        "file": "tests/test_dependency_yield_scope_websockets.py",
+        "line": 76,
+        "entity_kind": "function",
+        "entity_name": "function_scope"
+      },
+      {
+        "file": "tests/test_dependency_yield_scope_websockets.py",
+        "line": 82,
+        "entity_kind": "function",
+        "entity_name": "request_scope"
+      },
+      {
+        "file": "tests/test_dependency_yield_scope_websockets.py",
+        "line": 88,
+        "entity_kind": "function",
+        "entity_name": "get_stream_session"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-011",
+    "repository_id": "fastapi",
+    "repository": "https://github.com/fastapi/fastapi",
+    "commit": "a3260d49e97b0072c4c0c161d9f63cc3826584b5",
+    "scope": "tests/test_request_params/test_form",
+    "entity_kind": "class",
+    "name_token": null,
+    "requires": [],
+    "consequent": "base:BaseModel",
+    "category": "base",
+    "support_count": 48,
+    "applicable_count": 48,
+    "confidence": 1.0,
+    "global_confidence": 0.678261,
+    "lift": 1.474359,
+    "validation_support_count": 4,
+    "validation_applicable_count": 4,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.5101,
+    "generalization_stability": 1.0,
+    "project_support_count": 312,
+    "project_applicable_count": 460,
+    "project_confidence": 0.678261,
+    "other_project_support_count": 1709,
+    "other_project_applicable_count": 3483,
+    "other_project_confidence": 0.490669,
+    "project_specificity": 1.380731,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 6.105839,
+    "rule_en": "Within `tests/test_request_params/test_form`, classes should inherit `BaseModel`.",
+    "rule_zh": "在 `tests/test_request_params/test_form` 范围内，类应继承 `BaseModel`。",
+    "evidence": [
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 25,
+        "entity_kind": "class",
+        "entity_name": "Model"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 57,
+        "entity_kind": "class",
+        "entity_name": "Model"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 89,
+        "entity_kind": "class",
+        "entity_name": "Model"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 120,
+        "entity_kind": "class",
+        "entity_name": "Model"
+      },
+      {
+        "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+        "line": 150,
+        "entity_kind": "class",
+        "entity_name": "Model"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": [
+      "fastapi:tests/test_request_params/test_form:class:name=*:requires=call:Field->base:BaseModel",
+      "fastapi:tests/test_request_params/test_form:class:name=alias:requires=*->base:BaseModel",
+      "fastapi:tests/test_request_params/test_form:class:name=form:requires=*->base:BaseModel",
+      "fastapi:tests/test_request_params/test_form:class:name=list:requires=*->base:BaseModel",
+      "fastapi:tests/test_request_params/test_form:class:name=model:requires=*->base:BaseModel",
+      "fastapi:tests/test_request_params/test_form:class:name=required:requires=*->base:BaseModel"
+    ]
+  },
+  {
+    "rule_id": "CRG-012",
+    "repository_id": "fastapi",
+    "repository": "https://github.com/fastapi/fastapi",
+    "commit": "a3260d49e97b0072c4c0c161d9f63cc3826584b5",
+    "scope": "tests",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:websocket.close"
+    ],
+    "consequent": "async",
+    "category": "async",
+    "support_count": 14,
+    "applicable_count": 14,
+    "confidence": 1.0,
+    "global_confidence": 0.146462,
+    "lift": 6.827723,
+    "validation_support_count": 6,
+    "validation_applicable_count": 6,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.609657,
+    "generalization_stability": 1.0,
+    "project_support_count": 505,
+    "project_applicable_count": 3448,
+    "project_confidence": 0.146462,
+    "other_project_support_count": 158,
+    "other_project_applicable_count": 9809,
+    "other_project_confidence": 0.016108,
+    "project_specificity": 9.049979,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 5.947571,
+    "rule_en": "Within `tests`, functions that already call `websocket.close` should use `async def`.",
+    "rule_zh": "在 `tests` 范围内，已经调用 `websocket.close`的函数应使用 `async def`。",
+    "evidence": [
+      {
+        "file": "tests/test_frontend.py",
+        "line": 1002,
+        "entity_kind": "function",
+        "entity_name": "websocket_endpoint"
+      },
+      {
+        "file": "tests/test_path_alias_choices.py",
+        "line": 33,
+        "entity_kind": "function",
+        "entity_name": "read_websocket"
+      },
+      {
+        "file": "tests/test_security_http_bearer.py",
+        "line": 57,
+        "entity_kind": "function",
+        "entity_name": "read_user_websocket"
+      },
+      {
+        "file": "tests/test_validation_error_context.py",
+        "line": 71,
+        "entity_kind": "function",
+        "entity_name": "websocket_endpoint"
+      },
+      {
+        "file": "tests/test_validation_error_context.py",
+        "line": 78,
+        "entity_kind": "function",
+        "entity_name": "subapp_websocket_endpoint"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-013",
+    "repository_id": "flask",
+    "repository": "https://github.com/pallets/flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "scope": "src/flask",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [],
+    "consequent": "annotation",
+    "category": "annotation",
+    "support_count": 176,
+    "applicable_count": 176,
+    "confidence": 1.0,
+    "global_confidence": 0.586745,
+    "lift": 1.704319,
+    "validation_support_count": 18,
+    "validation_applicable_count": 18,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.824115,
+    "generalization_stability": 1.0,
+    "project_support_count": 301,
+    "project_applicable_count": 513,
+    "project_confidence": 0.586745,
+    "other_project_support_count": 8371,
+    "other_project_applicable_count": 12744,
+    "other_project_confidence": 0.656858,
+    "project_specificity": 0.89278,
+    "history_additions": 16,
+    "history_removals": 9,
+    "history_commits": 5,
+    "history_stability": 0.62963,
+    "score": 13.060745,
+    "rule_en": "Within `src/flask`, functions should retain parameter or return type annotations.",
+    "rule_zh": "在 `src/flask` 范围内，函数应保留参数或返回值类型标注。",
+    "evidence": [
+      {
+        "file": "src/flask/app.py",
+        "line": 72,
+        "entity_kind": "function",
+        "entity_name": "_make_timedelta"
+      },
+      {
+        "file": "src/flask/app.py",
+        "line": 84,
+        "entity_kind": "function",
+        "entity_name": "remove_ctx"
+      },
+      {
+        "file": "src/flask/app.py",
+        "line": 85,
+        "entity_kind": "function",
+        "entity_name": "wrapper"
+      },
+      {
+        "file": "src/flask/app.py",
+        "line": 96,
+        "entity_kind": "function",
+        "entity_name": "add_ctx"
+      },
+      {
+        "file": "src/flask/app.py",
+        "line": 97,
+        "entity_kind": "function",
+        "entity_name": "wrapper"
+      }
+    ],
+    "history_evidence": [
+      {
+        "repository_id": "flask",
+        "commit": "adf363679da2d9a5ddc564bb2da563c7ca083916",
+        "parent": "330123258e8c3dc391cbe55ab1ed94891ca83af3",
+        "path": "src/flask/ctx.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "__getattr__",
+        "scope": "src/flask",
+        "feature": "annotation",
+        "entity_existed": false,
+        "split": "train",
+        "line": 504,
+        "entity_occurrence": 1
+      },
+      {
+        "repository_id": "flask",
+        "commit": "adf363679da2d9a5ddc564bb2da563c7ca083916",
+        "parent": "330123258e8c3dc391cbe55ab1ed94891ca83af3",
+        "path": "src/flask/ctx.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "from_environ",
+        "scope": "src/flask",
+        "feature": "annotation",
+        "entity_existed": false,
+        "split": "train",
+        "line": 339,
+        "entity_occurrence": 0
+      },
+      {
+        "repository_id": "flask",
+        "commit": "adf363679da2d9a5ddc564bb2da563c7ca083916",
+        "parent": "330123258e8c3dc391cbe55ab1ed94891ca83af3",
+        "path": "src/flask/ctx.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "has_request",
+        "scope": "src/flask",
+        "feature": "annotation",
+        "entity_existed": false,
+        "split": "train",
+        "line": 350,
+        "entity_occurrence": 0
+      },
+      {
+        "repository_id": "flask",
+        "commit": "adf363679da2d9a5ddc564bb2da563c7ca083916",
+        "parent": "330123258e8c3dc391cbe55ab1ed94891ca83af3",
+        "path": "src/flask/ctx.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "request",
+        "scope": "src/flask",
+        "feature": "annotation",
+        "entity_existed": false,
+        "split": "train",
+        "line": 370,
+        "entity_occurrence": 0
+      },
+      {
+        "repository_id": "flask",
+        "commit": "adf363679da2d9a5ddc564bb2da563c7ca083916",
+        "parent": "330123258e8c3dc391cbe55ab1ed94891ca83af3",
+        "path": "src/flask/ctx.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "session",
+        "scope": "src/flask",
+        "feature": "annotation",
+        "entity_existed": false,
+        "split": "train",
+        "line": 381,
+        "entity_occurrence": 0
+      }
+    ],
+    "absorbed_rules": [
+      "flask:src/flask:function:name=*:requires=call:super->annotation"
+    ]
+  },
+  {
+    "rule_id": "CRG-014",
+    "repository_id": "flask",
+    "repository": "https://github.com/pallets/flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "scope": "src/flask/sansio",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [],
+    "consequent": "annotation",
+    "category": "annotation",
+    "support_count": 39,
+    "applicable_count": 39,
+    "confidence": 1.0,
+    "global_confidence": 0.586745,
+    "lift": 1.704319,
+    "validation_support_count": 76,
+    "validation_applicable_count": 76,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.951885,
+    "generalization_stability": 1.0,
+    "project_support_count": 301,
+    "project_applicable_count": 513,
+    "project_confidence": 0.586745,
+    "other_project_support_count": 8371,
+    "other_project_applicable_count": 12744,
+    "other_project_confidence": 0.656858,
+    "project_specificity": 0.89278,
+    "history_additions": 16,
+    "history_removals": 4,
+    "history_commits": 3,
+    "history_stability": 0.772727,
+    "score": 9.726584,
+    "rule_en": "Within `src/flask/sansio`, functions should retain parameter or return type annotations.",
+    "rule_zh": "在 `src/flask/sansio` 范围内，函数应保留参数或返回值类型标注。",
+    "evidence": [
+      {
+        "file": "src/flask/sansio/app.py",
+        "line": 53,
+        "entity_kind": "function",
+        "entity_name": "_make_timedelta"
+      },
+      {
+        "file": "src/flask/sansio/app.py",
+        "line": 280,
+        "entity_kind": "function",
+        "entity_name": "__init__"
+      },
+      {
+        "file": "src/flask/sansio/app.py",
+        "line": 411,
+        "entity_kind": "function",
+        "entity_name": "_check_setup_finished"
+      },
+      {
+        "file": "src/flask/sansio/app.py",
+        "line": 424,
+        "entity_kind": "function",
+        "entity_name": "name"
+      },
+      {
+        "file": "src/flask/sansio/app.py",
+        "line": 441,
+        "entity_kind": "function",
+        "entity_name": "logger"
+      }
+    ],
+    "history_evidence": [
+      {
+        "repository_id": "flask",
+        "commit": "ed1c9e953e2d67c0994e32e6c8d878291e36d4f7",
+        "parent": "85c5d93cbd049c4bd0679c36fd1ddcae8c37b642",
+        "path": "src/flask/sansio/app.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "template_filter",
+        "scope": "src/flask/sansio",
+        "feature": "annotation",
+        "entity_existed": false,
+        "split": "train",
+        "line": 666,
+        "entity_occurrence": 1
+      },
+      {
+        "repository_id": "flask",
+        "commit": "ed1c9e953e2d67c0994e32e6c8d878291e36d4f7",
+        "parent": "85c5d93cbd049c4bd0679c36fd1ddcae8c37b642",
+        "path": "src/flask/sansio/app.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "template_filter",
+        "scope": "src/flask/sansio",
+        "feature": "annotation",
+        "entity_existed": false,
+        "split": "train",
+        "line": 670,
+        "entity_occurrence": 2
+      },
+      {
+        "repository_id": "flask",
+        "commit": "ed1c9e953e2d67c0994e32e6c8d878291e36d4f7",
+        "parent": "85c5d93cbd049c4bd0679c36fd1ddcae8c37b642",
+        "path": "src/flask/sansio/app.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "template_global",
+        "scope": "src/flask/sansio",
+        "feature": "annotation",
+        "entity_existed": false,
+        "split": "train",
+        "line": 775,
+        "entity_occurrence": 1
+      },
+      {
+        "repository_id": "flask",
+        "commit": "ed1c9e953e2d67c0994e32e6c8d878291e36d4f7",
+        "parent": "85c5d93cbd049c4bd0679c36fd1ddcae8c37b642",
+        "path": "src/flask/sansio/app.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "template_global",
+        "scope": "src/flask/sansio",
+        "feature": "annotation",
+        "entity_existed": false,
+        "split": "train",
+        "line": 779,
+        "entity_occurrence": 2
+      },
+      {
+        "repository_id": "flask",
+        "commit": "ed1c9e953e2d67c0994e32e6c8d878291e36d4f7",
+        "parent": "85c5d93cbd049c4bd0679c36fd1ddcae8c37b642",
+        "path": "src/flask/sansio/app.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "template_test",
+        "scope": "src/flask/sansio",
+        "feature": "annotation",
+        "entity_existed": false,
+        "split": "train",
+        "line": 716,
+        "entity_occurrence": 1
+      }
+    ],
+    "absorbed_rules": [
+      "flask:src/flask/sansio:function:name=*:requires=decorator:setupmethod->annotation",
+      "flask:src/flask/sansio:function:name=add:requires=*->annotation",
+      "flask:src/flask/sansio:function:name=decorator:requires=*->annotation",
+      "flask:src/flask/sansio:function:name=filter:requires=*->annotation",
+      "flask:src/flask/sansio:function:name=global:requires=*->annotation",
+      "flask:src/flask/sansio:function:name=template:requires=*->annotation",
+      "flask:src/flask/sansio:function:name=url:requires=*->annotation"
+    ]
+  },
+  {
+    "rule_id": "CRG-015",
+    "repository_id": "flask",
+    "repository": "https://github.com/pallets/flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "scope": "tests",
+    "entity_kind": "function",
+    "name_token": "index",
+    "requires": [],
+    "consequent": "decorator:app.route",
+    "category": "decorator",
+    "support_count": 20,
+    "applicable_count": 22,
+    "confidence": 0.909091,
+    "global_confidence": 0.072125,
+    "lift": 12.604423,
+    "validation_support_count": 76,
+    "validation_applicable_count": 99,
+    "validation_confidence": 0.767677,
+    "validation_wilson_lower_bound": 0.675446,
+    "generalization_stability": 0.858586,
+    "project_support_count": 37,
+    "project_applicable_count": 513,
+    "project_confidence": 0.072125,
+    "other_project_support_count": 0,
+    "other_project_applicable_count": 12744,
+    "other_project_confidence": 0.0,
+    "project_specificity": 940.481553,
+    "history_additions": 4,
+    "history_removals": 4,
+    "history_commits": 5,
+    "history_stability": 0.5,
+    "score": 6.700055,
+    "rule_en": "Within `tests`, functions whose names contain `index` should use the `app.route` decorator.",
+    "rule_zh": "在 `tests` 范围内，名称包含 `index` 的函数应使用 `app.route` 装饰器。",
+    "evidence": [
+      {
+        "file": "tests/test_logging.py",
+        "line": 55,
+        "entity_kind": "function",
+        "entity_name": "index"
+      },
+      {
+        "file": "tests/test_logging.py",
+        "line": 87,
+        "entity_kind": "function",
+        "entity_name": "index"
+      },
+      {
+        "file": "tests/test_regression.py",
+        "line": 12,
+        "entity_kind": "function",
+        "entity_name": "index"
+      },
+      {
+        "file": "tests/test_subclassing.py",
+        "line": 14,
+        "entity_kind": "function",
+        "entity_name": "index"
+      },
+      {
+        "file": "tests/test_templating.py",
+        "line": 16,
+        "entity_kind": "function",
+        "entity_name": "index"
+      }
+    ],
+    "history_evidence": [
+      {
+        "repository_id": "flask",
+        "commit": "10bdf61a0f751f3cb000f8f8ac5ac5b4bb535677",
+        "parent": "07c7d5730a2685ef2281cc635e289685e5c3d478",
+        "path": "tests/test_basic.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "index",
+        "scope": "tests",
+        "feature": "decorator:app.route",
+        "entity_existed": true,
+        "split": "train",
+        "line": 1818,
+        "entity_occurrence": 31
+      },
+      {
+        "repository_id": "flask",
+        "commit": "10bdf61a0f751f3cb000f8f8ac5ac5b4bb535677",
+        "parent": "07c7d5730a2685ef2281cc635e289685e5c3d478",
+        "path": "tests/test_basic.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "index",
+        "scope": "tests",
+        "feature": "decorator:app.route",
+        "entity_existed": false,
+        "split": "train",
+        "line": 1907,
+        "entity_occurrence": 33
+      },
+      {
+        "repository_id": "flask",
+        "commit": "330123258e8c3dc391cbe55ab1ed94891ca83af3",
+        "parent": "ed1c9e953e2d67c0994e32e6c8d878291e36d4f7",
+        "path": "tests/test_helpers.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "index",
+        "scope": "tests",
+        "feature": "decorator:app.route",
+        "entity_existed": false,
+        "split": "train",
+        "line": 310,
+        "entity_occurrence": 8
+      },
+      {
+        "repository_id": "flask",
+        "commit": "05e9c6bd630ecf4ec0ec884b1fc7901663737bc7",
+        "parent": "514fc6b3e8402e4c646d5284e97a4f0ab50a7c4b",
+        "path": "tests/test_testing.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "index",
+        "scope": "tests",
+        "feature": "decorator:app.route",
+        "entity_existed": false,
+        "split": "train",
+        "line": 385,
+        "entity_occurrence": 11
+      },
+      {
+        "repository_id": "flask",
+        "commit": "10bdf61a0f751f3cb000f8f8ac5ac5b4bb535677",
+        "parent": "07c7d5730a2685ef2281cc635e289685e5c3d478",
+        "path": "tests/test_basic.py",
+        "direction": "removed",
+        "kind": "function",
+        "name": "index",
+        "scope": "tests",
+        "feature": "decorator:app.route",
+        "entity_existed": true,
+        "split": "train",
+        "line": 1864,
+        "entity_occurrence": 32
+      }
+    ],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-016",
+    "repository_id": "flask",
+    "repository": "https://github.com/pallets/flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "scope": "tests",
+    "entity_kind": "function",
+    "name_token": "boolean",
+    "requires": [],
+    "consequent": "call:isinstance",
+    "category": "call",
+    "support_count": 11,
+    "applicable_count": 11,
+    "confidence": 1.0,
+    "global_confidence": 0.079922,
+    "lift": 12.512195,
+    "validation_support_count": 12,
+    "validation_applicable_count": 12,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.757499,
+    "generalization_stability": 1.0,
+    "project_support_count": 41,
+    "project_applicable_count": 513,
+    "project_confidence": 0.079922,
+    "other_project_support_count": 679,
+    "other_project_applicable_count": 12744,
+    "other_project_confidence": 0.05328,
+    "project_specificity": 1.528646,
+    "history_additions": 6,
+    "history_removals": 0,
+    "history_commits": 1,
+    "history_stability": 0.875,
+    "score": 5.975235,
+    "rule_en": "Within `tests`, functions whose names contain `boolean` should call `isinstance`.",
+    "rule_zh": "在 `tests` 范围内，名称包含 `boolean` 的函数应调用 `isinstance`。",
+    "evidence": [
+      {
+        "file": "tests/test_templating.py",
+        "line": 244,
+        "entity_kind": "function",
+        "entity_name": "boolean"
+      },
+      {
+        "file": "tests/test_templating.py",
+        "line": 252,
+        "entity_kind": "function",
+        "entity_name": "boolean_2"
+      },
+      {
+        "file": "tests/test_templating.py",
+        "line": 260,
+        "entity_kind": "function",
+        "entity_name": "boolean_3"
+      },
+      {
+        "file": "tests/test_templating.py",
+        "line": 268,
+        "entity_kind": "function",
+        "entity_name": "boolean_4"
+      },
+      {
+        "file": "tests/test_templating.py",
+        "line": 277,
+        "entity_kind": "function",
+        "entity_name": "boolean"
+      }
+    ],
+    "history_evidence": [
+      {
+        "repository_id": "flask",
+        "commit": "ed1c9e953e2d67c0994e32e6c8d878291e36d4f7",
+        "parent": "85c5d93cbd049c4bd0679c36fd1ddcae8c37b642",
+        "path": "tests/test_blueprints.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "boolean_2",
+        "scope": "tests",
+        "feature": "call:isinstance",
+        "entity_existed": false,
+        "split": "train",
+        "line": 531,
+        "entity_occurrence": 0
+      },
+      {
+        "repository_id": "flask",
+        "commit": "ed1c9e953e2d67c0994e32e6c8d878291e36d4f7",
+        "parent": "85c5d93cbd049c4bd0679c36fd1ddcae8c37b642",
+        "path": "tests/test_blueprints.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "boolean_3",
+        "scope": "tests",
+        "feature": "call:isinstance",
+        "entity_existed": false,
+        "split": "train",
+        "line": 535,
+        "entity_occurrence": 0
+      },
+      {
+        "repository_id": "flask",
+        "commit": "ed1c9e953e2d67c0994e32e6c8d878291e36d4f7",
+        "parent": "85c5d93cbd049c4bd0679c36fd1ddcae8c37b642",
+        "path": "tests/test_blueprints.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "boolean_4",
+        "scope": "tests",
+        "feature": "call:isinstance",
+        "entity_existed": false,
+        "split": "train",
+        "line": 539,
+        "entity_occurrence": 0
+      },
+      {
+        "repository_id": "flask",
+        "commit": "ed1c9e953e2d67c0994e32e6c8d878291e36d4f7",
+        "parent": "85c5d93cbd049c4bd0679c36fd1ddcae8c37b642",
+        "path": "tests/test_templating.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "boolean_2",
+        "scope": "tests",
+        "feature": "call:isinstance",
+        "entity_existed": false,
+        "split": "train",
+        "line": 252,
+        "entity_occurrence": 0
+      },
+      {
+        "repository_id": "flask",
+        "commit": "ed1c9e953e2d67c0994e32e6c8d878291e36d4f7",
+        "parent": "85c5d93cbd049c4bd0679c36fd1ddcae8c37b642",
+        "path": "tests/test_templating.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "boolean_3",
+        "scope": "tests",
+        "feature": "call:isinstance",
+        "entity_existed": false,
+        "split": "train",
+        "line": 260,
+        "entity_occurrence": 0
+      }
+    ],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-017",
+    "repository_id": "flask",
+    "repository": "https://github.com/pallets/flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "scope": "tests",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:flask.render_template"
+    ],
+    "consequent": "decorator:app.route",
+    "category": "decorator",
+    "support_count": 13,
+    "applicable_count": 14,
+    "confidence": 0.928571,
+    "global_confidence": 0.072125,
+    "lift": 12.874517,
+    "validation_support_count": 12,
+    "validation_applicable_count": 13,
+    "validation_confidence": 0.923077,
+    "validation_wilson_lower_bound": 0.666855,
+    "generalization_stability": 0.994506,
+    "project_support_count": 37,
+    "project_applicable_count": 513,
+    "project_confidence": 0.072125,
+    "other_project_support_count": 0,
+    "other_project_applicable_count": 12744,
+    "other_project_confidence": 0.0,
+    "project_specificity": 940.481553,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 5.521887,
+    "rule_en": "Within `tests`, functions that already call `flask.render_template` should use the `app.route` decorator.",
+    "rule_zh": "在 `tests` 范围内，已经调用 `flask.render_template`的函数应使用 `app.route` 装饰器。",
+    "evidence": [
+      {
+        "file": "tests/test_templating.py",
+        "line": 16,
+        "entity_kind": "function",
+        "entity_name": "index"
+      },
+      {
+        "file": "tests/test_templating.py",
+        "line": 74,
+        "entity_kind": "function",
+        "entity_name": "index"
+      },
+      {
+        "file": "tests/test_templating.py",
+        "line": 94,
+        "entity_kind": "function",
+        "entity_name": "index"
+      },
+      {
+        "file": "tests/test_templating.py",
+        "line": 192,
+        "entity_kind": "function",
+        "entity_name": "index"
+      },
+      {
+        "file": "tests/test_templating.py",
+        "line": 206,
+        "entity_kind": "function",
+        "entity_name": "index"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-018",
+    "repository_id": "flask",
+    "repository": "https://github.com/pallets/flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "scope": "tests",
+    "entity_kind": "module",
+    "name_token": null,
+    "requires": [],
+    "consequent": "import:flask",
+    "category": "import",
+    "support_count": 9,
+    "applicable_count": 9,
+    "confidence": 1.0,
+    "global_confidence": 0.565217,
+    "lift": 1.769231,
+    "validation_support_count": 10,
+    "validation_applicable_count": 10,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.72246,
+    "generalization_stability": 1.0,
+    "project_support_count": 26,
+    "project_applicable_count": 46,
+    "project_confidence": 0.565217,
+    "other_project_support_count": 0,
+    "other_project_applicable_count": 871,
+    "other_project_confidence": 0.0,
+    "project_specificity": 491.0625,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 4.507856,
+    "rule_en": "Within `tests`, modules should import `flask`.",
+    "rule_zh": "在 `tests` 范围内，模块应导入 `flask`。",
+    "evidence": [
+      {
+        "file": "tests/conftest.py",
+        "line": 6,
+        "entity_kind": "module",
+        "entity_name": "conftest"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 7,
+        "entity_kind": "module",
+        "entity_name": "test_config"
+      },
+      {
+        "file": "tests/test_instance_config.py",
+        "line": 5,
+        "entity_kind": "module",
+        "entity_name": "test_instance_config"
+      },
+      {
+        "file": "tests/test_logging.py",
+        "line": 7,
+        "entity_kind": "module",
+        "entity_name": "test_logging"
+      },
+      {
+        "file": "tests/test_regression.py",
+        "line": 1,
+        "entity_kind": "module",
+        "entity_name": "test_regression"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": [
+      "flask:tests:module:name=*:requires=import:pytest->import:flask"
+    ]
+  },
+  {
+    "rule_id": "CRG-019",
+    "repository_id": "flask",
+    "repository": "https://github.com/pallets/flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "scope": "examples/celery/src/task_app",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [],
+    "consequent": "annotation",
+    "category": "annotation",
+    "support_count": 7,
+    "applicable_count": 7,
+    "confidence": 1.0,
+    "global_confidence": 0.586745,
+    "lift": 1.704319,
+    "validation_support_count": 4,
+    "validation_applicable_count": 4,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.5101,
+    "generalization_stability": 1.0,
+    "project_support_count": 301,
+    "project_applicable_count": 513,
+    "project_confidence": 0.586745,
+    "other_project_support_count": 8371,
+    "other_project_applicable_count": 12744,
+    "other_project_confidence": 0.656858,
+    "project_specificity": 0.89278,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 4.021231,
+    "rule_en": "Within `examples/celery/src/task_app`, functions should retain parameter or return type annotations.",
+    "rule_zh": "在 `examples/celery/src/task_app` 范围内，函数应保留参数或返回值类型标注。",
+    "evidence": [
+      {
+        "file": "examples/celery/src/task_app/tasks.py",
+        "line": 8,
+        "entity_kind": "function",
+        "entity_name": "add"
+      },
+      {
+        "file": "examples/celery/src/task_app/tasks.py",
+        "line": 13,
+        "entity_kind": "function",
+        "entity_name": "block"
+      },
+      {
+        "file": "examples/celery/src/task_app/tasks.py",
+        "line": 18,
+        "entity_kind": "function",
+        "entity_name": "process"
+      },
+      {
+        "file": "examples/celery/src/task_app/views.py",
+        "line": 11,
+        "entity_kind": "function",
+        "entity_name": "result"
+      },
+      {
+        "file": "examples/celery/src/task_app/views.py",
+        "line": 22,
+        "entity_kind": "function",
+        "entity_name": "add"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-020",
+    "repository_id": "flask",
+    "repository": "https://github.com/pallets/flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "scope": "examples/tutorial/flaskr",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:url_for"
+    ],
+    "consequent": "call:redirect",
+    "category": "call",
+    "support_count": 4,
+    "applicable_count": 4,
+    "confidence": 1.0,
+    "global_confidence": 0.007797,
+    "lift": 128.25,
+    "validation_support_count": 3,
+    "validation_applicable_count": 3,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.438494,
+    "generalization_stability": 1.0,
+    "project_support_count": 4,
+    "project_applicable_count": 513,
+    "project_confidence": 0.007797,
+    "other_project_support_count": 0,
+    "other_project_applicable_count": 12744,
+    "other_project_confidence": 0.0,
+    "project_specificity": 123.747573,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 3.960919,
+    "rule_en": "Within `examples/tutorial/flaskr`, functions that already call `url_for` should call `redirect`.",
+    "rule_zh": "在 `examples/tutorial/flaskr` 范围内，已经调用 `url_for`的函数应调用 `redirect`。",
+    "evidence": [
+      {
+        "file": "examples/tutorial/flaskr/auth.py",
+        "line": 25,
+        "entity_kind": "function",
+        "entity_name": "wrapped_view"
+      },
+      {
+        "file": "examples/tutorial/flaskr/auth.py",
+        "line": 77,
+        "entity_kind": "function",
+        "entity_name": "register"
+      },
+      {
+        "file": "examples/tutorial/flaskr/auth.py",
+        "line": 105,
+        "entity_kind": "function",
+        "entity_name": "login"
+      },
+      {
+        "file": "examples/tutorial/flaskr/auth.py",
+        "line": 116,
+        "entity_kind": "function",
+        "entity_name": "logout"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": [
+      "flask:examples/tutorial/flaskr:function:name=*:requires=call:redirect->call:url_for"
+    ]
+  },
+  {
+    "rule_id": "CRG-021",
+    "repository_id": "flask",
+    "repository": "https://github.com/pallets/flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "scope": "src/flask",
+    "entity_kind": "module",
+    "name_token": null,
+    "requires": [
+      "import:helpers"
+    ],
+    "consequent": "import:globals",
+    "category": "import",
+    "support_count": 4,
+    "applicable_count": 4,
+    "confidence": 1.0,
+    "global_confidence": 0.152174,
+    "lift": 6.571429,
+    "validation_support_count": 3,
+    "validation_applicable_count": 3,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.438494,
+    "generalization_stability": 1.0,
+    "project_support_count": 7,
+    "project_applicable_count": 46,
+    "project_confidence": 0.152174,
+    "other_project_support_count": 0,
+    "other_project_applicable_count": 871,
+    "other_project_confidence": 0.0,
+    "project_specificity": 145.5,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 3.960919,
+    "rule_en": "Within `src/flask`, modules that already import `helpers` should import `globals`.",
+    "rule_zh": "在 `src/flask` 范围内，已经导入 `helpers`的模块应导入 `globals`。",
+    "evidence": [
+      {
+        "file": "src/flask/app.py",
+        "line": 33,
+        "entity_kind": "module",
+        "entity_name": "app"
+      },
+      {
+        "file": "src/flask/cli.py",
+        "line": 23,
+        "entity_kind": "module",
+        "entity_name": "cli"
+      },
+      {
+        "file": "src/flask/ctx.py",
+        "line": 12,
+        "entity_kind": "module",
+        "entity_name": "ctx"
+      },
+      {
+        "file": "src/flask/templating.py",
+        "line": 11,
+        "entity_kind": "module",
+        "entity_name": "templating"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-022",
+    "repository_id": "flask",
+    "repository": "https://github.com/pallets/flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "scope": "src/flask/sansio",
+    "entity_kind": "function",
+    "name_token": "add",
+    "requires": [],
+    "consequent": "decorator:setupmethod",
+    "category": "decorator",
+    "support_count": 4,
+    "applicable_count": 4,
+    "confidence": 1.0,
+    "global_confidence": 0.019493,
+    "lift": 51.3,
+    "validation_support_count": 5,
+    "validation_applicable_count": 6,
+    "validation_confidence": 0.833333,
+    "validation_wilson_lower_bound": 0.436491,
+    "generalization_stability": 0.833333,
+    "project_support_count": 10,
+    "project_applicable_count": 513,
+    "project_confidence": 0.019493,
+    "other_project_support_count": 0,
+    "other_project_applicable_count": 12744,
+    "other_project_confidence": 0.0,
+    "project_specificity": 272.24466,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 3.824931,
+    "rule_en": "Within `src/flask/sansio`, functions whose names contain `add` should use the `setupmethod` decorator.",
+    "rule_zh": "在 `src/flask/sansio` 范围内，名称包含 `add` 的函数应使用 `setupmethod` 装饰器。",
+    "evidence": [
+      {
+        "file": "src/flask/sansio/app.py",
+        "line": 605,
+        "entity_kind": "function",
+        "entity_name": "add_url_rule"
+      },
+      {
+        "file": "src/flask/sansio/app.py",
+        "line": 699,
+        "entity_kind": "function",
+        "entity_name": "add_template_filter"
+      },
+      {
+        "file": "src/flask/sansio/app.py",
+        "line": 756,
+        "entity_kind": "function",
+        "entity_name": "add_template_test"
+      },
+      {
+        "file": "src/flask/sansio/app.py",
+        "line": 810,
+        "entity_kind": "function",
+        "entity_name": "add_template_global"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-023",
+    "repository_id": "flask",
+    "repository": "https://github.com/pallets/flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "scope": "tests",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:app.jinja_env.filters"
+    ],
+    "consequent": "call:app.jinja_env.filters.keys",
+    "category": "call",
+    "support_count": 4,
+    "applicable_count": 4,
+    "confidence": 1.0,
+    "global_confidence": 0.007797,
+    "lift": 128.25,
+    "validation_support_count": 4,
+    "validation_applicable_count": 4,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.5101,
+    "generalization_stability": 1.0,
+    "project_support_count": 4,
+    "project_applicable_count": 513,
+    "project_confidence": 0.007797,
+    "other_project_support_count": 0,
+    "other_project_applicable_count": 12744,
+    "other_project_confidence": 0.0,
+    "project_specificity": 123.747573,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 3.367929,
+    "rule_en": "Within `tests`, functions that already call `app.jinja_env.filters` should call `app.jinja_env.filters.keys`.",
+    "rule_zh": "在 `tests` 范围内，已经调用 `app.jinja_env.filters`的函数应调用 `app.jinja_env.filters.keys`。",
+    "evidence": [
+      {
+        "file": "tests/test_templating.py",
+        "line": 128,
+        "entity_kind": "function",
+        "entity_name": "test_template_filter"
+      },
+      {
+        "file": "tests/test_templating.py",
+        "line": 162,
+        "entity_kind": "function",
+        "entity_name": "test_add_template_filter"
+      },
+      {
+        "file": "tests/test_templating.py",
+        "line": 172,
+        "entity_kind": "function",
+        "entity_name": "test_template_filter_with_name"
+      },
+      {
+        "file": "tests/test_templating.py",
+        "line": 182,
+        "entity_kind": "function",
+        "entity_name": "test_add_template_filter_with_name"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": [
+      "flask:tests:function:name=*:requires=call:app.jinja_env.filters.keys->call:app.jinja_env.filters"
+    ]
+  },
+  {
+    "rule_id": "CRG-024",
+    "repository_id": "flask",
+    "repository": "https://github.com/pallets/flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "scope": "tests",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:app.jinja_env.tests"
+    ],
+    "consequent": "call:app.jinja_env.tests.keys",
+    "category": "call",
+    "support_count": 4,
+    "applicable_count": 4,
+    "confidence": 1.0,
+    "global_confidence": 0.007797,
+    "lift": 128.25,
+    "validation_support_count": 4,
+    "validation_applicable_count": 4,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.5101,
+    "generalization_stability": 1.0,
+    "project_support_count": 4,
+    "project_applicable_count": 513,
+    "project_confidence": 0.007797,
+    "other_project_support_count": 0,
+    "other_project_applicable_count": 12744,
+    "other_project_confidence": 0.0,
+    "project_specificity": 123.747573,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 3.367929,
+    "rule_en": "Within `tests`, functions that already call `app.jinja_env.tests` should call `app.jinja_env.tests.keys`.",
+    "rule_zh": "在 `tests` 范围内，已经调用 `app.jinja_env.tests`的函数应调用 `app.jinja_env.tests.keys`。",
+    "evidence": [
+      {
+        "file": "tests/test_templating.py",
+        "line": 246,
+        "entity_kind": "function",
+        "entity_name": "test_template_test"
+      },
+      {
+        "file": "tests/test_templating.py",
+        "line": 280,
+        "entity_kind": "function",
+        "entity_name": "test_add_template_test"
+      },
+      {
+        "file": "tests/test_templating.py",
+        "line": 290,
+        "entity_kind": "function",
+        "entity_name": "test_template_test_with_name"
+      },
+      {
+        "file": "tests/test_templating.py",
+        "line": 300,
+        "entity_kind": "function",
+        "entity_name": "test_add_template_test_with_name"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": [
+      "flask:tests:function:name=*:requires=call:app.jinja_env.tests.keys->call:app.jinja_env.tests"
+    ]
+  },
+  {
+    "rule_id": "CRG-025",
+    "repository_id": "httpx",
+    "repository": "https://github.com/encode/httpx",
+    "commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+    "scope": "httpx",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [],
+    "consequent": "annotation",
+    "category": "annotation",
+    "support_count": 361,
+    "applicable_count": 361,
+    "confidence": 1.0,
+    "global_confidence": 0.62381,
+    "lift": 1.603053,
+    "validation_support_count": 26,
+    "validation_applicable_count": 26,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.871267,
+    "generalization_stability": 1.0,
+    "project_support_count": 524,
+    "project_applicable_count": 840,
+    "project_confidence": 0.62381,
+    "other_project_support_count": 8148,
+    "other_project_applicable_count": 12417,
+    "other_project_confidence": 0.656197,
+    "project_specificity": 0.950232,
+    "history_additions": 16,
+    "history_removals": 29,
+    "history_commits": 7,
+    "history_stability": 0.361702,
+    "score": 14.199246,
+    "rule_en": "Within `httpx`, functions should retain parameter or return type annotations.",
+    "rule_zh": "在 `httpx` 范围内，函数应保留参数或返回值类型标注。",
+    "evidence": [
+      {
+        "file": "httpx/__init__.py",
+        "line": 18,
+        "entity_kind": "function",
+        "entity_name": "main"
+      },
+      {
+        "file": "httpx/_auth.py",
+        "line": 38,
+        "entity_kind": "function",
+        "entity_name": "auth_flow"
+      },
+      {
+        "file": "httpx/_auth.py",
+        "line": 62,
+        "entity_kind": "function",
+        "entity_name": "sync_auth_flow"
+      },
+      {
+        "file": "httpx/_auth.py",
+        "line": 87,
+        "entity_kind": "function",
+        "entity_name": "async_auth_flow"
+      },
+      {
+        "file": "httpx/_auth.py",
+        "line": 119,
+        "entity_kind": "function",
+        "entity_name": "__init__"
+      }
+    ],
+    "history_evidence": [
+      {
+        "repository_id": "httpx",
+        "commit": "a7092af2fda78d92daaad7627e4cf0cf5e94b019",
+        "parent": "be56b747350008b7b0456242691919f9086c0f32",
+        "path": "httpx/_urlparse.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "PERCENT",
+        "scope": "httpx",
+        "feature": "annotation",
+        "entity_existed": false,
+        "split": "train",
+        "line": 409,
+        "entity_occurrence": 0
+      },
+      {
+        "repository_id": "httpx",
+        "commit": "8e36f2bc685dfbe43cd7503bc1c422a6ed6e05a5",
+        "parent": "3f76571d3429497c4ee4ecf5d8bc034b6f765957",
+        "path": "httpx/_config.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "__new__",
+        "scope": "httpx",
+        "feature": "annotation",
+        "entity_existed": false,
+        "split": "train",
+        "line": 115,
+        "entity_occurrence": 0
+      },
+      {
+        "repository_id": "httpx",
+        "commit": "8e36f2bc685dfbe43cd7503bc1c422a6ed6e05a5",
+        "parent": "3f76571d3429497c4ee4ecf5d8bc034b6f765957",
+        "path": "httpx/_config.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "__repr__",
+        "scope": "httpx",
+        "feature": "annotation",
+        "entity_existed": false,
+        "split": "train",
+        "line": 287,
+        "entity_occurrence": 3
+      },
+      {
+        "repository_id": "httpx",
+        "commit": "83a85189c79708b732d04e7b906e388fb0fbde94",
+        "parent": "66225539796d819b5114ead2fd5e4d61865ab708",
+        "path": "httpx/_models.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "_normalize_header_key",
+        "scope": "httpx",
+        "feature": "annotation",
+        "entity_existed": false,
+        "split": "train",
+        "line": 57,
+        "entity_occurrence": 0
+      },
+      {
+        "repository_id": "httpx",
+        "commit": "83a85189c79708b732d04e7b906e388fb0fbde94",
+        "parent": "66225539796d819b5114ead2fd5e4d61865ab708",
+        "path": "httpx/_models.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "_normalize_header_value",
+        "scope": "httpx",
+        "feature": "annotation",
+        "entity_existed": false,
+        "split": "train",
+        "line": 64,
+        "entity_occurrence": 0
+      }
+    ],
+    "absorbed_rules": [
+      "httpx:httpx:function:name=*:requires=async->annotation",
+      "httpx:httpx:function:name=*:requires=call:isinstance->annotation",
+      "httpx:httpx:function:name=*:requires=call:str->annotation",
+      "httpx:httpx:function:name=aiter:requires=*->annotation",
+      "httpx:httpx:function:name=iter:requires=*->annotation"
+    ]
+  },
+  {
+    "rule_id": "CRG-026",
+    "repository_id": "httpx",
+    "repository": "https://github.com/encode/httpx",
+    "commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+    "scope": "tests",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "decorator:pytest.mark.anyio"
+    ],
+    "consequent": "async",
+    "category": "async",
+    "support_count": 34,
+    "applicable_count": 34,
+    "confidence": 1.0,
+    "global_confidence": 0.17619,
+    "lift": 5.675676,
+    "validation_support_count": 5,
+    "validation_applicable_count": 5,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.565509,
+    "generalization_stability": 1.0,
+    "project_support_count": 148,
+    "project_applicable_count": 840,
+    "project_confidence": 0.17619,
+    "other_project_support_count": 515,
+    "other_project_applicable_count": 12417,
+    "other_project_confidence": 0.041475,
+    "project_specificity": 4.259034,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 7.645047,
+    "rule_en": "Within `tests`, functions that already use the `pytest.mark.anyio` decorator should use `async def`.",
+    "rule_zh": "在 `tests` 范围内，已经使用 `pytest.mark.anyio` 装饰器的函数应使用 `async def`。",
+    "evidence": [
+      {
+        "file": "tests/test_asgi.py",
+        "line": 74,
+        "entity_kind": "function",
+        "entity_name": "test_asgi_transport"
+      },
+      {
+        "file": "tests/test_asgi.py",
+        "line": 84,
+        "entity_kind": "function",
+        "entity_name": "test_asgi_transport_no_body"
+      },
+      {
+        "file": "tests/test_asgi.py",
+        "line": 94,
+        "entity_kind": "function",
+        "entity_name": "test_asgi"
+      },
+      {
+        "file": "tests/test_asgi.py",
+        "line": 104,
+        "entity_kind": "function",
+        "entity_name": "test_asgi_urlencoded_path"
+      },
+      {
+        "file": "tests/test_asgi.py",
+        "line": 115,
+        "entity_kind": "function",
+        "entity_name": "test_asgi_raw_path"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-027",
+    "repository_id": "httpx",
+    "repository": "https://github.com/encode/httpx",
+    "commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+    "scope": "tests",
+    "entity_kind": "function",
+    "name_token": "timeout",
+    "requires": [],
+    "consequent": "call:httpx.Timeout",
+    "category": "call",
+    "support_count": 11,
+    "applicable_count": 11,
+    "confidence": 1.0,
+    "global_confidence": 0.014286,
+    "lift": 70.0,
+    "validation_support_count": 5,
+    "validation_applicable_count": 5,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.565509,
+    "generalization_stability": 1.0,
+    "project_support_count": 12,
+    "project_applicable_count": 840,
+    "project_confidence": 0.014286,
+    "other_project_support_count": 0,
+    "other_project_applicable_count": 12417,
+    "other_project_confidence": 0.0,
+    "project_specificity": 191.74228,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 5.343282,
+    "rule_en": "Within `tests`, functions whose names contain `timeout` should call `httpx.Timeout`.",
+    "rule_zh": "在 `tests` 范围内，名称包含 `timeout` 的函数应调用 `httpx.Timeout`。",
+    "evidence": [
+      {
+        "file": "tests/test_config.py",
+        "line": 104,
+        "entity_kind": "function",
+        "entity_name": "test_timeout_eq"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 109,
+        "entity_kind": "function",
+        "entity_name": "test_timeout_all_parameters_set"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 114,
+        "entity_kind": "function",
+        "entity_name": "test_timeout_from_nothing"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 122,
+        "entity_kind": "function",
+        "entity_name": "test_timeout_from_none"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 127,
+        "entity_kind": "function",
+        "entity_name": "test_timeout_from_one_none_value"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-028",
+    "repository_id": "httpx",
+    "repository": "https://github.com/encode/httpx",
+    "commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+    "scope": "tests",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:httpx.AsyncClient"
+    ],
+    "consequent": "async",
+    "category": "async",
+    "support_count": 10,
+    "applicable_count": 10,
+    "confidence": 1.0,
+    "global_confidence": 0.17619,
+    "lift": 5.675676,
+    "validation_support_count": 5,
+    "validation_applicable_count": 5,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.565509,
+    "generalization_stability": 1.0,
+    "project_support_count": 148,
+    "project_applicable_count": 840,
+    "project_confidence": 0.17619,
+    "other_project_support_count": 515,
+    "other_project_applicable_count": 12417,
+    "other_project_confidence": 0.041475,
+    "project_specificity": 4.259034,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 5.156182,
+    "rule_en": "Within `tests`, functions that already call `httpx.AsyncClient` should use `async def`.",
+    "rule_zh": "在 `tests` 范围内，已经调用 `httpx.AsyncClient`的函数应使用 `async def`。",
+    "evidence": [
+      {
+        "file": "tests/test_asgi.py",
+        "line": 94,
+        "entity_kind": "function",
+        "entity_name": "test_asgi"
+      },
+      {
+        "file": "tests/test_asgi.py",
+        "line": 104,
+        "entity_kind": "function",
+        "entity_name": "test_asgi_urlencoded_path"
+      },
+      {
+        "file": "tests/test_asgi.py",
+        "line": 115,
+        "entity_kind": "function",
+        "entity_name": "test_asgi_raw_path"
+      },
+      {
+        "file": "tests/test_asgi.py",
+        "line": 126,
+        "entity_kind": "function",
+        "entity_name": "test_asgi_raw_path_should_not_include_querystring_portion"
+      },
+      {
+        "file": "tests/test_asgi.py",
+        "line": 140,
+        "entity_kind": "function",
+        "entity_name": "test_asgi_upload"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-029",
+    "repository_id": "httpx",
+    "repository": "https://github.com/encode/httpx",
+    "commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+    "scope": "tests",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:httpx.AsyncClient"
+    ],
+    "consequent": "decorator:pytest.mark.anyio",
+    "category": "decorator",
+    "support_count": 10,
+    "applicable_count": 10,
+    "confidence": 1.0,
+    "global_confidence": 0.080952,
+    "lift": 12.352941,
+    "validation_support_count": 5,
+    "validation_applicable_count": 5,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.565509,
+    "generalization_stability": 1.0,
+    "project_support_count": 68,
+    "project_applicable_count": 840,
+    "project_confidence": 0.080952,
+    "other_project_support_count": 2,
+    "other_project_applicable_count": 12417,
+    "other_project_confidence": 0.000161,
+    "project_specificity": 339.236342,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 5.156182,
+    "rule_en": "Within `tests`, functions that already call `httpx.AsyncClient` should use the `pytest.mark.anyio` decorator.",
+    "rule_zh": "在 `tests` 范围内，已经调用 `httpx.AsyncClient`的函数应使用 `pytest.mark.anyio` 装饰器。",
+    "evidence": [
+      {
+        "file": "tests/test_asgi.py",
+        "line": 93,
+        "entity_kind": "function",
+        "entity_name": "test_asgi"
+      },
+      {
+        "file": "tests/test_asgi.py",
+        "line": 103,
+        "entity_kind": "function",
+        "entity_name": "test_asgi_urlencoded_path"
+      },
+      {
+        "file": "tests/test_asgi.py",
+        "line": 114,
+        "entity_kind": "function",
+        "entity_name": "test_asgi_raw_path"
+      },
+      {
+        "file": "tests/test_asgi.py",
+        "line": 125,
+        "entity_kind": "function",
+        "entity_name": "test_asgi_raw_path_should_not_include_querystring_portion"
+      },
+      {
+        "file": "tests/test_asgi.py",
+        "line": 139,
+        "entity_kind": "function",
+        "entity_name": "test_asgi_upload"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-030",
+    "repository_id": "httpx",
+    "repository": "https://github.com/encode/httpx",
+    "commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+    "scope": "httpx",
+    "entity_kind": "function",
+    "name_token": "aiter",
+    "requires": [],
+    "consequent": "async",
+    "category": "async",
+    "support_count": 7,
+    "applicable_count": 7,
+    "confidence": 1.0,
+    "global_confidence": 0.17619,
+    "lift": 5.675676,
+    "validation_support_count": 3,
+    "validation_applicable_count": 3,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.438494,
+    "generalization_stability": 1.0,
+    "project_support_count": 148,
+    "project_applicable_count": 840,
+    "project_confidence": 0.17619,
+    "other_project_support_count": 515,
+    "other_project_applicable_count": 12417,
+    "other_project_confidence": 0.041475,
+    "project_specificity": 4.259034,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 5.117624,
+    "rule_en": "Within `httpx`, functions whose names contain `aiter` should use `async def`.",
+    "rule_zh": "在 `httpx` 范围内，名称包含 `aiter` 的函数应使用 `async def`。",
+    "evidence": [
+      {
+        "file": "httpx/_client.py",
+        "line": 175,
+        "entity_kind": "function",
+        "entity_name": "__aiter__"
+      },
+      {
+        "file": "httpx/_models.py",
+        "line": 982,
+        "entity_kind": "function",
+        "entity_name": "aiter_bytes"
+      },
+      {
+        "file": "httpx/_models.py",
+        "line": 1007,
+        "entity_kind": "function",
+        "entity_name": "aiter_text"
+      },
+      {
+        "file": "httpx/_models.py",
+        "line": 1028,
+        "entity_kind": "function",
+        "entity_name": "aiter_lines"
+      },
+      {
+        "file": "httpx/_models.py",
+        "line": 1037,
+        "entity_kind": "function",
+        "entity_name": "aiter_raw"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-031",
+    "repository_id": "httpx",
+    "repository": "https://github.com/encode/httpx",
+    "commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+    "scope": "tests",
+    "entity_kind": "module",
+    "name_token": null,
+    "requires": [
+      "import:pytest"
+    ],
+    "consequent": "import:httpx",
+    "category": "import",
+    "support_count": 8,
+    "applicable_count": 8,
+    "confidence": 1.0,
+    "global_confidence": 0.5,
+    "lift": 2.0,
+    "validation_support_count": 4,
+    "validation_applicable_count": 4,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.5101,
+    "generalization_stability": 1.0,
+    "project_support_count": 20,
+    "project_applicable_count": 40,
+    "project_confidence": 0.5,
+    "other_project_support_count": 6,
+    "other_project_applicable_count": 877,
+    "other_project_confidence": 0.006842,
+    "project_specificity": 62.785714,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 4.023196,
+    "rule_en": "Within `tests`, modules that already import `pytest` should import `httpx`.",
+    "rule_zh": "在 `tests` 范围内，已经导入 `pytest`的模块应导入 `httpx`。",
+    "evidence": [
+      {
+        "file": "tests/conftest.py",
+        "line": 20,
+        "entity_kind": "module",
+        "entity_name": "conftest"
+      },
+      {
+        "file": "tests/test_asgi.py",
+        "line": 5,
+        "entity_kind": "module",
+        "entity_name": "test_asgi"
+      },
+      {
+        "file": "tests/test_auth.py",
+        "line": 11,
+        "entity_kind": "module",
+        "entity_name": "test_auth"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 8,
+        "entity_kind": "module",
+        "entity_name": "test_config"
+      },
+      {
+        "file": "tests/test_content.py",
+        "line": 6,
+        "entity_kind": "module",
+        "entity_name": "test_content"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-032",
+    "repository_id": "httpx",
+    "repository": "https://github.com/encode/httpx",
+    "commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+    "scope": "tests",
+    "entity_kind": "module",
+    "name_token": null,
+    "requires": [],
+    "consequent": "import:httpx",
+    "category": "import",
+    "support_count": 9,
+    "applicable_count": 10,
+    "confidence": 0.9,
+    "global_confidence": 0.5,
+    "lift": 1.8,
+    "validation_support_count": 6,
+    "validation_applicable_count": 7,
+    "validation_confidence": 0.857143,
+    "validation_wilson_lower_bound": 0.486865,
+    "generalization_stability": 0.957143,
+    "project_support_count": 20,
+    "project_applicable_count": 40,
+    "project_confidence": 0.5,
+    "other_project_support_count": 6,
+    "other_project_applicable_count": 877,
+    "other_project_confidence": 0.006842,
+    "project_specificity": 62.785714,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 3.612253,
+    "rule_en": "Within `tests`, modules should import `httpx`.",
+    "rule_zh": "在 `tests` 范围内，模块应导入 `httpx`。",
+    "evidence": [
+      {
+        "file": "tests/conftest.py",
+        "line": 20,
+        "entity_kind": "module",
+        "entity_name": "conftest"
+      },
+      {
+        "file": "tests/test_asgi.py",
+        "line": 5,
+        "entity_kind": "module",
+        "entity_name": "test_asgi"
+      },
+      {
+        "file": "tests/test_auth.py",
+        "line": 11,
+        "entity_kind": "module",
+        "entity_name": "test_auth"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 8,
+        "entity_kind": "module",
+        "entity_name": "test_config"
+      },
+      {
+        "file": "tests/test_content.py",
+        "line": 6,
+        "entity_kind": "module",
+        "entity_name": "test_content"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-033",
+    "repository_id": "httpx",
+    "repository": "https://github.com/encode/httpx",
+    "commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+    "scope": "tests",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:client.post"
+    ],
+    "consequent": "call:httpx.Client",
+    "category": "call",
+    "support_count": 7,
+    "applicable_count": 9,
+    "confidence": 0.777778,
+    "global_confidence": 0.109524,
+    "lift": 7.101449,
+    "validation_support_count": 3,
+    "validation_applicable_count": 3,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.438494,
+    "generalization_stability": 0.777778,
+    "project_support_count": 92,
+    "project_applicable_count": 840,
+    "project_confidence": 0.109524,
+    "other_project_support_count": 0,
+    "other_project_applicable_count": 12417,
+    "other_project_confidence": 0.0,
+    "project_specificity": 1371.694774,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 3.118844,
+    "rule_en": "Within `tests`, functions that already call `client.post` should call `httpx.Client`.",
+    "rule_zh": "在 `tests` 范围内，已经调用 `client.post`的函数应调用 `httpx.Client`。",
+    "evidence": [
+      {
+        "file": "tests/test_multipart.py",
+        "line": 18,
+        "entity_kind": "function",
+        "entity_name": "test_multipart"
+      },
+      {
+        "file": "tests/test_multipart.py",
+        "line": 58,
+        "entity_kind": "function",
+        "entity_name": "test_multipart_explicit_boundary"
+      },
+      {
+        "file": "tests/test_multipart.py",
+        "line": 87,
+        "entity_kind": "function",
+        "entity_name": "test_multipart_header_without_boundary"
+      },
+      {
+        "file": "tests/test_multipart.py",
+        "line": 99,
+        "entity_kind": "function",
+        "entity_name": "test_multipart_invalid_key"
+      },
+      {
+        "file": "tests/test_multipart.py",
+        "line": 115,
+        "entity_kind": "function",
+        "entity_name": "test_multipart_invalid_value"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-034",
+    "repository_id": "httpx",
+    "repository": "https://github.com/encode/httpx",
+    "commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+    "scope": "tests/models",
+    "entity_kind": "function",
+    "name_token": "body",
+    "requires": [],
+    "consequent": "annotation",
+    "category": "annotation",
+    "support_count": 5,
+    "applicable_count": 5,
+    "confidence": 1.0,
+    "global_confidence": 0.62381,
+    "lift": 1.603053,
+    "validation_support_count": 4,
+    "validation_applicable_count": 4,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.5101,
+    "generalization_stability": 1.0,
+    "project_support_count": 524,
+    "project_applicable_count": 840,
+    "project_confidence": 0.62381,
+    "other_project_support_count": 8148,
+    "other_project_applicable_count": 12417,
+    "other_project_confidence": 0.656197,
+    "project_specificity": 0.950232,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 2.806393,
+    "rule_en": "Within `tests/models`, functions whose names contain `body` should retain parameter or return type annotations.",
+    "rule_zh": "在 `tests/models` 范围内，名称包含 `body` 的函数应保留参数或返回值类型标注。",
+    "evidence": [
+      {
+        "file": "tests/models/test_requests.py",
+        "line": 103,
+        "entity_kind": "function",
+        "entity_name": "streaming_body"
+      },
+      {
+        "file": "tests/models/test_requests.py",
+        "line": 112,
+        "entity_kind": "function",
+        "entity_name": "streaming_body"
+      },
+      {
+        "file": "tests/models/test_requests.py",
+        "line": 128,
+        "entity_kind": "function",
+        "entity_name": "streaming_body"
+      },
+      {
+        "file": "tests/models/test_requests.py",
+        "line": 154,
+        "entity_kind": "function",
+        "entity_name": "streaming_body"
+      },
+      {
+        "file": "tests/models/test_requests.py",
+        "line": 197,
+        "entity_kind": "function",
+        "entity_name": "streaming_body"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-035",
+    "repository_id": "httpx",
+    "repository": "https://github.com/encode/httpx",
+    "commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+    "scope": "tests/models",
+    "entity_kind": "module",
+    "name_token": null,
+    "requires": [],
+    "consequent": "import:httpx",
+    "category": "import",
+    "support_count": 3,
+    "applicable_count": 4,
+    "confidence": 0.75,
+    "global_confidence": 0.5,
+    "lift": 1.5,
+    "validation_support_count": 3,
+    "validation_applicable_count": 3,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.438494,
+    "generalization_stability": 0.75,
+    "project_support_count": 20,
+    "project_applicable_count": 40,
+    "project_confidence": 0.5,
+    "other_project_support_count": 6,
+    "other_project_applicable_count": 877,
+    "other_project_confidence": 0.006842,
+    "project_specificity": 62.785714,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 1.619568,
+    "rule_en": "Within `tests/models`, modules should import `httpx`.",
+    "rule_zh": "在 `tests/models` 范围内，模块应导入 `httpx`。",
+    "evidence": [
+      {
+        "file": "tests/models/test_requests.py",
+        "line": 6,
+        "entity_kind": "module",
+        "entity_name": "test_requests"
+      },
+      {
+        "file": "tests/models/test_url.py",
+        "line": 3,
+        "entity_kind": "module",
+        "entity_name": "test_url"
+      },
+      {
+        "file": "tests/models/test_whatwg.py",
+        "line": 9,
+        "entity_kind": "module",
+        "entity_name": "test_whatwg"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-036",
+    "repository_id": "httpx",
+    "repository": "https://github.com/encode/httpx",
+    "commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+    "scope": "tests/models",
+    "entity_kind": "module",
+    "name_token": null,
+    "requires": [],
+    "consequent": "import:pytest",
+    "category": "import",
+    "support_count": 3,
+    "applicable_count": 4,
+    "confidence": 0.75,
+    "global_confidence": 0.425,
+    "lift": 1.764706,
+    "validation_support_count": 3,
+    "validation_applicable_count": 3,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.438494,
+    "generalization_stability": 0.75,
+    "project_support_count": 17,
+    "project_applicable_count": 40,
+    "project_confidence": 0.425,
+    "other_project_support_count": 411,
+    "other_project_applicable_count": 877,
+    "other_project_confidence": 0.468643,
+    "project_specificity": 0.914355,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 1.525732,
+    "rule_en": "Within `tests/models`, modules should import `pytest`.",
+    "rule_zh": "在 `tests/models` 范围内，模块应导入 `pytest`。",
+    "evidence": [
+      {
+        "file": "tests/models/test_requests.py",
+        "line": 4,
+        "entity_kind": "module",
+        "entity_name": "test_requests"
+      },
+      {
+        "file": "tests/models/test_url.py",
+        "line": 1,
+        "entity_kind": "module",
+        "entity_name": "test_url"
+      },
+      {
+        "file": "tests/models/test_whatwg.py",
+        "line": 7,
+        "entity_kind": "module",
+        "entity_name": "test_whatwg"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-037",
+    "repository_id": "pydantic",
+    "repository": "https://github.com/pydantic/pydantic",
+    "commit": "66ea4aff04c2f18cb79b79a4bd6b87db9f85c353",
+    "scope": "pydantic-core/tests/validators",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:v.validate_python"
+    ],
+    "consequent": "call:SchemaValidator",
+    "category": "call",
+    "support_count": 323,
+    "applicable_count": 333,
+    "confidence": 0.96997,
+    "global_confidence": 0.119582,
+    "lift": 8.111329,
+    "validation_support_count": 157,
+    "validation_applicable_count": 161,
+    "validation_confidence": 0.975155,
+    "validation_wilson_lower_bound": 0.937867,
+    "generalization_stability": 0.994815,
+    "project_support_count": 538,
+    "project_applicable_count": 4499,
+    "project_confidence": 0.119582,
+    "other_project_support_count": 0,
+    "other_project_applicable_count": 8758,
+    "other_project_confidence": 0.0,
+    "project_specificity": 1049.020218,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 17.336385,
+    "rule_en": "Within `pydantic-core/tests/validators`, functions that already call `v.validate_python` should call `SchemaValidator`.",
+    "rule_zh": "在 `pydantic-core/tests/validators` 范围内，已经调用 `v.validate_python`的函数应调用 `SchemaValidator`。",
+    "evidence": [
+      {
+        "file": "pydantic-core/tests/validators/test_bool.py",
+        "line": 59,
+        "entity_kind": "function",
+        "entity_name": "test_bool_error"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_bytes.py",
+        "line": 13,
+        "entity_kind": "function",
+        "entity_name": "test_strict_bytes_validator"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_bytes.py",
+        "line": 25,
+        "entity_kind": "function",
+        "entity_name": "test_lax_bytes_validator"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_bytes.py",
+        "line": 60,
+        "entity_kind": "function",
+        "entity_name": "test_constrained_bytes_python_bytes"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_bytes.py",
+        "line": 94,
+        "entity_kind": "function",
+        "entity_name": "test_union"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-038",
+    "repository_id": "pydantic",
+    "repository": "https://github.com/pydantic/pydantic",
+    "commit": "66ea4aff04c2f18cb79b79a4bd6b87db9f85c353",
+    "scope": "pydantic-core/tests/validators",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:exc_info.value.errors"
+    ],
+    "consequent": "call:pytest.raises",
+    "category": "call",
+    "support_count": 141,
+    "applicable_count": 141,
+    "confidence": 1.0,
+    "global_confidence": 0.1996,
+    "lift": 5.010022,
+    "validation_support_count": 74,
+    "validation_applicable_count": 74,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.950648,
+    "generalization_stability": 1.0,
+    "project_support_count": 898,
+    "project_applicable_count": 4499,
+    "project_confidence": 0.1996,
+    "other_project_support_count": 427,
+    "other_project_applicable_count": 8758,
+    "other_project_confidence": 0.048755,
+    "project_specificity": 4.088001,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 15.418935,
+    "rule_en": "Within `pydantic-core/tests/validators`, functions that already call `exc_info.value.errors` should call `pytest.raises`.",
+    "rule_zh": "在 `pydantic-core/tests/validators` 范围内，已经调用 `exc_info.value.errors`的函数应调用 `pytest.raises`。",
+    "evidence": [
+      {
+        "file": "pydantic-core/tests/validators/test_bool.py",
+        "line": 61,
+        "entity_kind": "function",
+        "entity_name": "test_bool_error"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_bytes.py",
+        "line": 36,
+        "entity_kind": "function",
+        "entity_name": "test_lax_bytes_validator"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_bytes.py",
+        "line": 101,
+        "entity_kind": "function",
+        "entity_name": "test_length_ctx"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_call.py",
+        "line": 49,
+        "entity_kind": "function",
+        "entity_name": "test_function_call_arguments"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_call.py",
+        "line": 112,
+        "entity_kind": "function",
+        "entity_name": "test_in_union"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-039",
+    "repository_id": "pydantic",
+    "repository": "https://github.com/pydantic/pydantic",
+    "commit": "66ea4aff04c2f18cb79b79a4bd6b87db9f85c353",
+    "scope": "pydantic-core/tests/validators",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:core_schema.int_schema"
+    ],
+    "consequent": "call:SchemaValidator",
+    "category": "call",
+    "support_count": 141,
+    "applicable_count": 143,
+    "confidence": 0.986014,
+    "global_confidence": 0.119582,
+    "lift": 8.245496,
+    "validation_support_count": 76,
+    "validation_applicable_count": 77,
+    "validation_confidence": 0.987013,
+    "validation_wilson_lower_bound": 0.930036,
+    "generalization_stability": 0.999001,
+    "project_support_count": 538,
+    "project_applicable_count": 4499,
+    "project_confidence": 0.119582,
+    "other_project_support_count": 0,
+    "other_project_applicable_count": 8758,
+    "other_project_confidence": 0.0,
+    "project_specificity": 1049.020218,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 15.0724,
+    "rule_en": "Within `pydantic-core/tests/validators`, functions that already call `core_schema.int_schema` should call `SchemaValidator`.",
+    "rule_zh": "在 `pydantic-core/tests/validators` 范围内，已经调用 `core_schema.int_schema`的函数应调用 `SchemaValidator`。",
+    "evidence": [
+      {
+        "file": "pydantic-core/tests/validators/test_definitions_recursive.py",
+        "line": 69,
+        "entity_kind": "function",
+        "entity_name": "test_nullable_error"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_definitions_recursive.py",
+        "line": 112,
+        "entity_kind": "function",
+        "entity_name": "test_list"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_definitions_recursive.py",
+        "line": 153,
+        "entity_kind": "function",
+        "entity_name": "test_multiple_intertwined"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_definitions_recursive.py",
+        "line": 206,
+        "entity_kind": "function",
+        "entity_name": "test_model_class"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_definitions_recursive.py",
+        "line": 266,
+        "entity_kind": "function",
+        "entity_name": "test_outside_parent"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-040",
+    "repository_id": "pydantic",
+    "repository": "https://github.com/pydantic/pydantic",
+    "commit": "66ea4aff04c2f18cb79b79a4bd6b87db9f85c353",
+    "scope": "pydantic",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [],
+    "consequent": "annotation",
+    "category": "annotation",
+    "support_count": 481,
+    "applicable_count": 483,
+    "confidence": 0.995859,
+    "global_confidence": 0.563903,
+    "lift": 1.766011,
+    "validation_support_count": 83,
+    "validation_applicable_count": 84,
+    "validation_confidence": 0.988095,
+    "validation_wilson_lower_bound": 0.935603,
+    "generalization_stability": 0.992236,
+    "project_support_count": 2537,
+    "project_applicable_count": 4499,
+    "project_confidence": 0.563903,
+    "other_project_support_count": 6135,
+    "other_project_applicable_count": 8758,
+    "other_project_confidence": 0.700502,
+    "project_specificity": 0.80501,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 14.461916,
+    "rule_en": "Within `pydantic`, functions should retain parameter or return type annotations.",
+    "rule_zh": "在 `pydantic` 范围内，函数应保留参数或返回值类型标注。",
+    "evidence": [
+      {
+        "file": "pydantic/__init__.py",
+        "line": 382,
+        "entity_kind": "function",
+        "entity_name": "__getattr__"
+      },
+      {
+        "file": "pydantic/__init__.py",
+        "line": 403,
+        "entity_kind": "function",
+        "entity_name": "__dir__"
+      },
+      {
+        "file": "pydantic/aliases.py",
+        "line": 27,
+        "entity_kind": "function",
+        "entity_name": "__init__"
+      },
+      {
+        "file": "pydantic/aliases.py",
+        "line": 30,
+        "entity_kind": "function",
+        "entity_name": "convert_to_aliases"
+      },
+      {
+        "file": "pydantic/aliases.py",
+        "line": 38,
+        "entity_kind": "function",
+        "entity_name": "search_dict_for_path"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": [
+      "pydantic:pydantic:function:name=*:requires=call:PydanticUserError->annotation",
+      "pydantic:pydantic:function:name=*:requires=call:cast->annotation",
+      "pydantic:pydantic:function:name=*:requires=call:getattr->annotation",
+      "pydantic:pydantic:function:name=*:requires=call:isinstance->annotation",
+      "pydantic:pydantic:function:name=*:requires=call:super->annotation",
+      "pydantic:pydantic:function:name=call:requires=*->annotation",
+      "pydantic:pydantic:function:name=class:requires=*->annotation",
+      "pydantic:pydantic:function:name=config:requires=*->annotation",
+      "pydantic:pydantic:function:name=field:requires=*->annotation",
+      "pydantic:pydantic:function:name=fields:requires=*->annotation",
+      "pydantic:pydantic:function:name=json:requires=*->annotation",
+      "pydantic:pydantic:function:name=model:requires=*->annotation",
+      "pydantic:pydantic:function:name=pydantic:requires=*->annotation",
+      "pydantic:pydantic:function:name=type:requires=*->annotation",
+      "pydantic:pydantic:function:name=validate:requires=*->annotation"
+    ]
+  },
+  {
+    "rule_id": "CRG-041",
+    "repository_id": "pydantic",
+    "repository": "https://github.com/pydantic/pydantic",
+    "commit": "66ea4aff04c2f18cb79b79a4bd6b87db9f85c353",
+    "scope": "pydantic/_internal",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [],
+    "consequent": "annotation",
+    "category": "annotation",
+    "support_count": 202,
+    "applicable_count": 207,
+    "confidence": 0.975845,
+    "global_confidence": 0.563903,
+    "lift": 1.73052,
+    "validation_support_count": 181,
+    "validation_applicable_count": 183,
+    "validation_confidence": 0.989071,
+    "validation_wilson_lower_bound": 0.961033,
+    "generalization_stability": 0.986774,
+    "project_support_count": 2537,
+    "project_applicable_count": 4499,
+    "project_confidence": 0.563903,
+    "other_project_support_count": 6135,
+    "other_project_applicable_count": 8758,
+    "other_project_confidence": 0.700502,
+    "project_specificity": 0.80501,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 12.236945,
+    "rule_en": "Within `pydantic/_internal`, functions should retain parameter or return type annotations.",
+    "rule_zh": "在 `pydantic/_internal` 范围内，函数应保留参数或返回值类型标注。",
+    "evidence": [
+      {
+        "file": "pydantic/_internal/_config.py",
+        "line": 134,
+        "entity_kind": "function",
+        "entity_name": "__init__"
+      },
+      {
+        "file": "pydantic/_internal/_config.py",
+        "line": 142,
+        "entity_kind": "function",
+        "entity_name": "for_model"
+      },
+      {
+        "file": "pydantic/_internal/_config.py",
+        "line": 180,
+        "entity_kind": "function",
+        "entity_name": "__getattr__"
+      },
+      {
+        "file": "pydantic/_internal/_config.py",
+        "line": 189,
+        "entity_kind": "function",
+        "entity_name": "core_config"
+      },
+      {
+        "file": "pydantic/_internal/_config.py",
+        "line": 224,
+        "entity_kind": "function",
+        "entity_name": "__init__"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": [
+      "pydantic:pydantic/_internal:function:name=*:requires=call:Constant.join->annotation"
+    ]
+  },
+  {
+    "rule_id": "CRG-042",
+    "repository_id": "pydantic",
+    "repository": "https://github.com/pydantic/pydantic",
+    "commit": "66ea4aff04c2f18cb79b79a4bd6b87db9f85c353",
+    "scope": "tests",
+    "entity_kind": "class",
+    "name_token": "model",
+    "requires": [],
+    "consequent": "base:BaseModel",
+    "category": "base",
+    "support_count": 851,
+    "applicable_count": 913,
+    "confidence": 0.932092,
+    "global_confidence": 0.609921,
+    "lift": 1.528216,
+    "validation_support_count": 309,
+    "validation_applicable_count": 393,
+    "validation_confidence": 0.78626,
+    "validation_wilson_lower_bound": 0.743059,
+    "generalization_stability": 0.854168,
+    "project_support_count": 1709,
+    "project_applicable_count": 2802,
+    "project_confidence": 0.609921,
+    "other_project_support_count": 312,
+    "other_project_applicable_count": 1141,
+    "other_project_confidence": 0.273444,
+    "project_specificity": 2.226999,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 11.226238,
+    "rule_en": "Within `tests`, classes whose names contain `model` should inherit `BaseModel`.",
+    "rule_zh": "在 `tests` 范围内，名称包含 `model` 的类应继承 `BaseModel`。",
+    "evidence": [
+      {
+        "file": "tests/test_abc.py",
+        "line": 10,
+        "entity_kind": "class",
+        "entity_name": "Model"
+      },
+      {
+        "file": "tests/test_abc.py",
+        "line": 16,
+        "entity_kind": "class",
+        "entity_name": "Model"
+      },
+      {
+        "file": "tests/test_abc.py",
+        "line": 52,
+        "entity_kind": "class",
+        "entity_name": "Model"
+      },
+      {
+        "file": "tests/test_annotated.py",
+        "line": 155,
+        "entity_kind": "class",
+        "entity_name": "Model"
+      },
+      {
+        "file": "tests/test_annotated.py",
+        "line": 160,
+        "entity_kind": "class",
+        "entity_name": "AnnotatedModel"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-043",
+    "repository_id": "pydantic",
+    "repository": "https://github.com/pydantic/pydantic",
+    "commit": "66ea4aff04c2f18cb79b79a4bd6b87db9f85c353",
+    "scope": "pydantic-core/tests/validators",
+    "entity_kind": "module",
+    "name_token": null,
+    "requires": [
+      "import:pytest"
+    ],
+    "consequent": "import:pydantic_core",
+    "category": "import",
+    "support_count": 28,
+    "applicable_count": 28,
+    "confidence": 1.0,
+    "global_confidence": 0.533333,
+    "lift": 1.875,
+    "validation_support_count": 14,
+    "validation_applicable_count": 14,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.784683,
+    "generalization_stability": 1.0,
+    "project_support_count": 112,
+    "project_applicable_count": 210,
+    "project_confidence": 0.533333,
+    "other_project_support_count": 2,
+    "other_project_applicable_count": 707,
+    "other_project_confidence": 0.002829,
+    "project_specificity": 125.970126,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 8.393579,
+    "rule_en": "Within `pydantic-core/tests/validators`, modules that already import `pytest` should import `pydantic_core`.",
+    "rule_zh": "在 `pydantic-core/tests/validators` 范围内，已经导入 `pytest`的模块应导入 `pydantic_core`。",
+    "evidence": [
+      {
+        "file": "pydantic-core/tests/validators/test_bool.py",
+        "line": 6,
+        "entity_kind": "module",
+        "entity_name": "test_bool"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_bytes.py",
+        "line": 6,
+        "entity_kind": "module",
+        "entity_name": "test_bytes"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_call.py",
+        "line": 8,
+        "entity_kind": "module",
+        "entity_name": "test_call"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_chain.py",
+        "line": 5,
+        "entity_kind": "module",
+        "entity_name": "test_chain"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_complex.py",
+        "line": 8,
+        "entity_kind": "module",
+        "entity_name": "test_complex"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": [
+      "pydantic:pydantic-core/tests/validators:module:name=*:requires=import:pydantic_core->import:pytest"
+    ]
+  },
+  {
+    "rule_id": "CRG-044",
+    "repository_id": "pydantic",
+    "repository": "https://github.com/pydantic/pydantic",
+    "commit": "66ea4aff04c2f18cb79b79a4bd6b87db9f85c353",
+    "scope": "pydantic-core/tests/validators",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:re.escape"
+    ],
+    "consequent": "decorator:pytest.mark.parametrize",
+    "category": "decorator",
+    "support_count": 55,
+    "applicable_count": 69,
+    "confidence": 0.797101,
+    "global_confidence": 0.118248,
+    "lift": 6.740901,
+    "validation_support_count": 38,
+    "validation_applicable_count": 45,
+    "validation_confidence": 0.844444,
+    "validation_wilson_lower_bound": 0.712158,
+    "generalization_stability": 0.952657,
+    "project_support_count": 532,
+    "project_applicable_count": 4499,
+    "project_confidence": 0.118248,
+    "other_project_support_count": 759,
+    "other_project_applicable_count": 8758,
+    "other_project_confidence": 0.086664,
+    "project_specificity": 1.364925,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 8.262647,
+    "rule_en": "Within `pydantic-core/tests/validators`, functions that already call `re.escape` should use the `pytest.mark.parametrize` decorator.",
+    "rule_zh": "在 `pydantic-core/tests/validators` 范围内，已经调用 `re.escape`的函数应使用 `pytest.mark.parametrize` 装饰器。",
+    "evidence": [
+      {
+        "file": "pydantic-core/tests/validators/test_bool.py",
+        "line": 12,
+        "entity_kind": "function",
+        "entity_name": "test_bool"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_bytes.py",
+        "line": 48,
+        "entity_kind": "function",
+        "entity_name": "test_constrained_bytes_python_bytes"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_bytes.py",
+        "line": 68,
+        "entity_kind": "function",
+        "entity_name": "test_constrained_bytes"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_call.py",
+        "line": 17,
+        "entity_kind": "function",
+        "entity_name": "test_function_call_arguments"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_call.py",
+        "line": 58,
+        "entity_kind": "function",
+        "entity_name": "test_function_args_any"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-045",
+    "repository_id": "pydantic",
+    "repository": "https://github.com/pydantic/pydantic",
+    "commit": "66ea4aff04c2f18cb79b79a4bd6b87db9f85c353",
+    "scope": "pydantic-core/tests/validators",
+    "entity_kind": "module",
+    "name_token": null,
+    "requires": [],
+    "consequent": "import:pydantic_core",
+    "category": "import",
+    "support_count": 28,
+    "applicable_count": 28,
+    "confidence": 1.0,
+    "global_confidence": 0.533333,
+    "lift": 1.875,
+    "validation_support_count": 14,
+    "validation_applicable_count": 15,
+    "validation_confidence": 0.933333,
+    "validation_wilson_lower_bound": 0.701829,
+    "generalization_stability": 0.933333,
+    "project_support_count": 112,
+    "project_applicable_count": 210,
+    "project_confidence": 0.533333,
+    "other_project_support_count": 2,
+    "other_project_applicable_count": 707,
+    "other_project_confidence": 0.002829,
+    "project_specificity": 125.970126,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 7.981331,
+    "rule_en": "Within `pydantic-core/tests/validators`, modules should import `pydantic_core`.",
+    "rule_zh": "在 `pydantic-core/tests/validators` 范围内，模块应导入 `pydantic_core`。",
+    "evidence": [
+      {
+        "file": "pydantic-core/tests/validators/test_bool.py",
+        "line": 6,
+        "entity_kind": "module",
+        "entity_name": "test_bool"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_bytes.py",
+        "line": 6,
+        "entity_kind": "module",
+        "entity_name": "test_bytes"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_call.py",
+        "line": 8,
+        "entity_kind": "module",
+        "entity_name": "test_call"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_chain.py",
+        "line": 5,
+        "entity_kind": "module",
+        "entity_name": "test_chain"
+      },
+      {
+        "file": "pydantic-core/tests/validators/test_complex.py",
+        "line": 8,
+        "entity_kind": "module",
+        "entity_name": "test_complex"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-046",
+    "repository_id": "pydantic",
+    "repository": "https://github.com/pydantic/pydantic",
+    "commit": "66ea4aff04c2f18cb79b79a4bd6b87db9f85c353",
+    "scope": "tests",
+    "entity_kind": "module",
+    "name_token": null,
+    "requires": [
+      "import:pytest"
+    ],
+    "consequent": "import:pydantic",
+    "category": "import",
+    "support_count": 43,
+    "applicable_count": 43,
+    "confidence": 1.0,
+    "global_confidence": 0.504762,
+    "lift": 1.981132,
+    "validation_support_count": 15,
+    "validation_applicable_count": 15,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.796111,
+    "generalization_stability": 1.0,
+    "project_support_count": 106,
+    "project_applicable_count": 210,
+    "project_confidence": 0.504762,
+    "other_project_support_count": 98,
+    "other_project_applicable_count": 707,
+    "other_project_confidence": 0.138614,
+    "project_specificity": 3.614589,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 7.893555,
+    "rule_en": "Within `tests`, modules that already import `pytest` should import `pydantic`.",
+    "rule_zh": "在 `tests` 范围内，已经导入 `pytest`的模块应导入 `pydantic`。",
+    "evidence": [
+      {
+        "file": "tests/conftest.py",
+        "line": 24,
+        "entity_kind": "module",
+        "entity_name": "conftest"
+      },
+      {
+        "file": "tests/test_abc.py",
+        "line": 6,
+        "entity_kind": "module",
+        "entity_name": "test_abc"
+      },
+      {
+        "file": "tests/test_annotated.py",
+        "line": 13,
+        "entity_kind": "module",
+        "entity_name": "test_annotated"
+      },
+      {
+        "file": "tests/test_annotation_fast_path.py",
+        "line": 9,
+        "entity_kind": "module",
+        "entity_name": "test_annotation_fast_path"
+      },
+      {
+        "file": "tests/test_assert_in_validators.py",
+        "line": 11,
+        "entity_kind": "module",
+        "entity_name": "test_assert_in_validators"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": [
+      "pydantic:tests:module:name=*:requires=import:pydantic->import:pytest"
+    ]
+  },
+  {
+    "rule_id": "CRG-047",
+    "repository_id": "pydantic",
+    "repository": "https://github.com/pydantic/pydantic",
+    "commit": "66ea4aff04c2f18cb79b79a4bd6b87db9f85c353",
+    "scope": "tests",
+    "entity_kind": "class",
+    "name_token": null,
+    "requires": [
+      "call:ConfigDict"
+    ],
+    "consequent": "base:BaseModel",
+    "category": "base",
+    "support_count": 129,
+    "applicable_count": 159,
+    "confidence": 0.811321,
+    "global_confidence": 0.609921,
+    "lift": 1.330205,
+    "validation_support_count": 101,
+    "validation_applicable_count": 132,
+    "validation_confidence": 0.765152,
+    "validation_wilson_lower_bound": 0.685973,
+    "generalization_stability": 0.953831,
+    "project_support_count": 1709,
+    "project_applicable_count": 2802,
+    "project_confidence": 0.609921,
+    "other_project_support_count": 312,
+    "other_project_applicable_count": 1141,
+    "other_project_confidence": 0.273444,
+    "project_specificity": 2.226999,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 6.79802,
+    "rule_en": "Within `tests`, classes that already call `ConfigDict` should inherit `BaseModel`.",
+    "rule_zh": "在 `tests` 范围内，已经调用 `ConfigDict`的类应继承 `BaseModel`。",
+    "evidence": [
+      {
+        "file": "tests/test_config.py",
+        "line": 42,
+        "entity_kind": "class",
+        "entity_name": "ModelWithStrictConfig"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 77,
+        "entity_kind": "class",
+        "entity_name": "MyModel"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 97,
+        "entity_kind": "class",
+        "entity_name": "Model"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 110,
+        "entity_kind": "class",
+        "entity_name": "Foo"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 118,
+        "entity_kind": "class",
+        "entity_name": "Foo"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-048",
+    "repository_id": "pydantic",
+    "repository": "https://github.com/pydantic/pydantic",
+    "commit": "66ea4aff04c2f18cb79b79a4bd6b87db9f85c353",
+    "scope": "tests",
+    "entity_kind": "function",
+    "name_token": "check",
+    "requires": [],
+    "consequent": "decorator:field_validator",
+    "category": "decorator",
+    "support_count": 46,
+    "applicable_count": 51,
+    "confidence": 0.901961,
+    "global_confidence": 0.027784,
+    "lift": 32.463373,
+    "validation_support_count": 6,
+    "validation_applicable_count": 8,
+    "validation_confidence": 0.75,
+    "validation_wilson_lower_bound": 0.40927,
+    "generalization_stability": 0.848039,
+    "project_support_count": 125,
+    "project_applicable_count": 4499,
+    "project_confidence": 0.027784,
+    "other_project_support_count": 0,
+    "other_project_applicable_count": 8758,
+    "other_project_confidence": 0.0,
+    "project_specificity": 245.225505,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 6.692672,
+    "rule_en": "Within `tests`, functions whose names contain `check` should use the `field_validator` decorator.",
+    "rule_zh": "在 `tests` 范围内，名称包含 `check` 的函数应使用 `field_validator` 装饰器。",
+    "evidence": [
+      {
+        "file": "tests/test_assert_in_validators.py",
+        "line": 27,
+        "entity_kind": "function",
+        "entity_name": "check_a"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 405,
+        "entity_kind": "function",
+        "entity_name": "check_foo"
+      },
+      {
+        "file": "tests/test_create_model.py",
+        "line": 206,
+        "entity_kind": "function",
+        "entity_name": "check_a"
+      },
+      {
+        "file": "tests/test_create_model.py",
+        "line": 222,
+        "entity_kind": "function",
+        "entity_name": "check_a"
+      },
+      {
+        "file": "tests/test_create_model.py",
+        "line": 239,
+        "entity_kind": "function",
+        "entity_name": "check_all"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-049",
+    "repository_id": "pytest",
+    "repository": "https://github.com/pytest-dev/pytest",
+    "commit": "fc9a7ef678f64d17f1c03b619f3842ea1d127e74",
+    "scope": "testing",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:pytester.makepyfile"
+    ],
+    "consequent": "annotation",
+    "category": "annotation",
+    "support_count": 630,
+    "applicable_count": 637,
+    "confidence": 0.989011,
+    "global_confidence": 0.805622,
+    "lift": 1.227637,
+    "validation_support_count": 228,
+    "validation_applicable_count": 228,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.98343,
+    "generalization_stability": 0.989011,
+    "project_support_count": 3038,
+    "project_applicable_count": 3771,
+    "project_confidence": 0.805622,
+    "other_project_support_count": 5634,
+    "other_project_applicable_count": 9486,
+    "other_project_confidence": 0.593928,
+    "project_specificity": 1.356203,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 14.449086,
+    "rule_en": "Within `testing`, functions that already call `pytester.makepyfile` should retain parameter or return type annotations.",
+    "rule_zh": "在 `testing` 范围内，已经调用 `pytester.makepyfile`的函数应保留参数或返回值类型标注。",
+    "evidence": [
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 37,
+        "entity_kind": "function",
+        "entity_name": "test_root_conftest_syntax_error"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 96,
+        "entity_kind": "function",
+        "entity_name": "test_config_preparse_plugin_option"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 114,
+        "entity_kind": "function",
+        "entity_name": "test_early_load_setuptools_name"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 160,
+        "entity_kind": "function",
+        "entity_name": "test_assertion_rewrite"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 172,
+        "entity_kind": "function",
+        "entity_name": "test_nested_import_error"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-050",
+    "repository_id": "pytest",
+    "repository": "https://github.com/pytest-dev/pytest",
+    "commit": "fc9a7ef678f64d17f1c03b619f3842ea1d127e74",
+    "scope": "testing",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:result.stdout.fnmatch_lines"
+    ],
+    "consequent": "call:pytester.runpytest",
+    "category": "call",
+    "support_count": 295,
+    "applicable_count": 357,
+    "confidence": 0.826331,
+    "global_confidence": 0.158844,
+    "lift": 5.202158,
+    "validation_support_count": 151,
+    "validation_applicable_count": 157,
+    "validation_confidence": 0.961783,
+    "validation_wilson_lower_bound": 0.919138,
+    "generalization_stability": 0.864548,
+    "project_support_count": 599,
+    "project_applicable_count": 3771,
+    "project_confidence": 0.158844,
+    "other_project_support_count": 0,
+    "other_project_applicable_count": 9486,
+    "other_project_confidence": 0.0,
+    "project_specificity": 1508.825868,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 14.050244,
+    "rule_en": "Within `testing`, functions that already call `result.stdout.fnmatch_lines` should call `pytester.runpytest`.",
+    "rule_zh": "在 `testing` 范围内，已经调用 `result.stdout.fnmatch_lines`的函数应调用 `pytester.runpytest`。",
+    "evidence": [
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 32,
+        "entity_kind": "function",
+        "entity_name": "test_config_error"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 50,
+        "entity_kind": "function",
+        "entity_name": "test_early_hook_error_issue38_1"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 91,
+        "entity_kind": "function",
+        "entity_name": "test_file_not_found_unconfigure_issue143"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 109,
+        "entity_kind": "function",
+        "entity_name": "test_config_preparse_plugin_option"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 168,
+        "entity_kind": "function",
+        "entity_name": "test_assertion_rewrite"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-051",
+    "repository_id": "pytest",
+    "repository": "https://github.com/pytest-dev/pytest",
+    "commit": "fc9a7ef678f64d17f1c03b619f3842ea1d127e74",
+    "scope": "testing",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:pytester.runpytest"
+    ],
+    "consequent": "annotation",
+    "category": "annotation",
+    "support_count": 481,
+    "applicable_count": 487,
+    "confidence": 0.98768,
+    "global_confidence": 0.805622,
+    "lift": 1.225984,
+    "validation_support_count": 230,
+    "validation_applicable_count": 230,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.983572,
+    "generalization_stability": 0.98768,
+    "project_support_count": 3038,
+    "project_applicable_count": 3771,
+    "project_confidence": 0.805622,
+    "other_project_support_count": 5634,
+    "other_project_applicable_count": 9486,
+    "other_project_confidence": 0.593928,
+    "project_specificity": 1.356203,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 13.820212,
+    "rule_en": "Within `testing`, functions that already call `pytester.runpytest` should retain parameter or return type annotations.",
+    "rule_zh": "在 `testing` 范围内，已经调用 `pytester.runpytest`的函数应保留参数或返回值类型标注。",
+    "evidence": [
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 30,
+        "entity_kind": "function",
+        "entity_name": "test_config_error"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 37,
+        "entity_kind": "function",
+        "entity_name": "test_root_conftest_syntax_error"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 43,
+        "entity_kind": "function",
+        "entity_name": "test_early_hook_error_issue38_1"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 63,
+        "entity_kind": "function",
+        "entity_name": "test_early_hook_configure_error_issue38"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 77,
+        "entity_kind": "function",
+        "entity_name": "test_file_not_found"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-052",
+    "repository_id": "pytest",
+    "repository": "https://github.com/pytest-dev/pytest",
+    "commit": "fc9a7ef678f64d17f1c03b619f3842ea1d127e74",
+    "scope": "src/_pytest",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [],
+    "consequent": "annotation",
+    "category": "annotation",
+    "support_count": 748,
+    "applicable_count": 781,
+    "confidence": 0.957746,
+    "global_confidence": 0.805622,
+    "lift": 1.188829,
+    "validation_support_count": 453,
+    "validation_applicable_count": 486,
+    "validation_confidence": 0.932099,
+    "validation_wilson_lower_bound": 0.906175,
+    "generalization_stability": 0.974353,
+    "project_support_count": 3038,
+    "project_applicable_count": 3771,
+    "project_confidence": 0.805622,
+    "other_project_support_count": 5634,
+    "other_project_applicable_count": 9486,
+    "other_project_confidence": 0.593928,
+    "project_specificity": 1.356203,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 13.790159,
+    "rule_en": "Within `src/_pytest`, functions should retain parameter or return type annotations.",
+    "rule_zh": "在 `src/_pytest` 范围内，函数应保留参数或返回值类型标注。",
+    "evidence": [
+      {
+        "file": "src/_pytest/cacheprovider.py",
+        "line": 59,
+        "entity_kind": "function",
+        "entity_name": "_make_cachedir"
+      },
+      {
+        "file": "src/_pytest/cacheprovider.py",
+        "line": 104,
+        "entity_kind": "function",
+        "entity_name": "__init__"
+      },
+      {
+        "file": "src/_pytest/cacheprovider.py",
+        "line": 112,
+        "entity_kind": "function",
+        "entity_name": "for_config"
+      },
+      {
+        "file": "src/_pytest/cacheprovider.py",
+        "line": 124,
+        "entity_kind": "function",
+        "entity_name": "clear_cache"
+      },
+      {
+        "file": "src/_pytest/cacheprovider.py",
+        "line": 136,
+        "entity_kind": "function",
+        "entity_name": "cache_dir_from_config"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": [
+      "pytest:src/_pytest:function:name=*:requires=call:group.addoption->annotation",
+      "pytest:src/_pytest:function:name=*:requires=call:hasattr->annotation",
+      "pytest:src/_pytest:function:name=*:requires=call:isinstance->annotation",
+      "pytest:src/_pytest:function:name=*:requires=call:parser.addini->annotation",
+      "pytest:src/_pytest:function:name=*:requires=call:super->annotation",
+      "pytest:src/_pytest:function:name=*:requires=call:tuple->annotation",
+      "pytest:src/_pytest:function:name=*:requires=call:type->annotation",
+      "pytest:src/_pytest:function:name=add:requires=*->annotation",
+      "pytest:src/_pytest:function:name=exception:requires=*->annotation",
+      "pytest:src/_pytest:function:name=repr:requires=*->annotation"
+    ]
+  },
+  {
+    "rule_id": "CRG-053",
+    "repository_id": "pytest",
+    "repository": "https://github.com/pytest-dev/pytest",
+    "commit": "fc9a7ef678f64d17f1c03b619f3842ea1d127e74",
+    "scope": "testing",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [],
+    "consequent": "annotation",
+    "category": "annotation",
+    "support_count": 1396,
+    "applicable_count": 1591,
+    "confidence": 0.877436,
+    "global_confidence": 0.805622,
+    "lift": 1.089141,
+    "validation_support_count": 627,
+    "validation_applicable_count": 650,
+    "validation_confidence": 0.964615,
+    "validation_wilson_lower_bound": 0.947464,
+    "generalization_stability": 0.912821,
+    "project_support_count": 3038,
+    "project_applicable_count": 3771,
+    "project_confidence": 0.805622,
+    "other_project_support_count": 5634,
+    "other_project_applicable_count": 9486,
+    "other_project_confidence": 0.593928,
+    "project_specificity": 1.356203,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 13.663222,
+    "rule_en": "Within `testing`, functions should retain parameter or return type annotations.",
+    "rule_zh": "在 `testing` 范围内，函数应保留参数或返回值类型标注。",
+    "evidence": [
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 22,
+        "entity_kind": "function",
+        "entity_name": "prepend_pythonpath"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 30,
+        "entity_kind": "function",
+        "entity_name": "test_config_error"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 37,
+        "entity_kind": "function",
+        "entity_name": "test_root_conftest_syntax_error"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 43,
+        "entity_kind": "function",
+        "entity_name": "test_early_hook_error_issue38_1"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 63,
+        "entity_kind": "function",
+        "entity_name": "test_early_hook_configure_error_issue38"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": [
+      "pytest:testing:function:name=*:requires=call:BinOp.touch->annotation",
+      "pytest:testing:function:name=*:requires=call:Path->annotation",
+      "pytest:testing:function:name=*:requires=call:monkeypatch.chdir->annotation",
+      "pytest:testing:function:name=*:requires=call:tmp_path.joinpath->annotation",
+      "pytest:testing:function:name=*:requires=decorator:pytest.mark.skipif->annotation",
+      "pytest:testing:function:name=collect:requires=*->annotation",
+      "pytest:testing:function:name=deprecated:requires=*->annotation",
+      "pytest:testing:function:name=found:requires=*->annotation",
+      "pytest:testing:function:name=none:requires=*->annotation",
+      "pytest:testing:function:name=report:requires=*->annotation"
+    ]
+  },
+  {
+    "rule_id": "CRG-054",
+    "repository_id": "pytest",
+    "repository": "https://github.com/pytest-dev/pytest",
+    "commit": "fc9a7ef678f64d17f1c03b619f3842ea1d127e74",
+    "scope": "testing",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:result.stdout.fnmatch_lines"
+    ],
+    "consequent": "annotation",
+    "category": "annotation",
+    "support_count": 351,
+    "applicable_count": 357,
+    "confidence": 0.983193,
+    "global_confidence": 0.805622,
+    "lift": 1.220415,
+    "validation_support_count": 157,
+    "validation_applicable_count": 157,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.976116,
+    "generalization_stability": 0.983193,
+    "project_support_count": 3038,
+    "project_applicable_count": 3771,
+    "project_confidence": 0.805622,
+    "other_project_support_count": 5634,
+    "other_project_applicable_count": 9486,
+    "other_project_confidence": 0.593928,
+    "project_specificity": 1.356203,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 12.994958,
+    "rule_en": "Within `testing`, functions that already call `result.stdout.fnmatch_lines` should retain parameter or return type annotations.",
+    "rule_zh": "在 `testing` 范围内，已经调用 `result.stdout.fnmatch_lines`的函数应保留参数或返回值类型标注。",
+    "evidence": [
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 30,
+        "entity_kind": "function",
+        "entity_name": "test_config_error"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 43,
+        "entity_kind": "function",
+        "entity_name": "test_early_hook_error_issue38_1"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 82,
+        "entity_kind": "function",
+        "entity_name": "test_file_not_found_unconfigure_issue143"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 96,
+        "entity_kind": "function",
+        "entity_name": "test_config_preparse_plugin_option"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 160,
+        "entity_kind": "function",
+        "entity_name": "test_assertion_rewrite"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-055",
+    "repository_id": "pytest",
+    "repository": "https://github.com/pytest-dev/pytest",
+    "commit": "fc9a7ef678f64d17f1c03b619f3842ea1d127e74",
+    "scope": "src/_pytest",
+    "entity_kind": "function",
+    "name_token": "pytest",
+    "requires": [],
+    "consequent": "annotation",
+    "category": "annotation",
+    "support_count": 118,
+    "applicable_count": 118,
+    "confidence": 1.0,
+    "global_confidence": 0.805622,
+    "lift": 1.241277,
+    "validation_support_count": 91,
+    "validation_applicable_count": 91,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.959495,
+    "generalization_stability": 1.0,
+    "project_support_count": 3038,
+    "project_applicable_count": 3771,
+    "project_confidence": 0.805622,
+    "other_project_support_count": 5634,
+    "other_project_applicable_count": 9486,
+    "other_project_confidence": 0.593928,
+    "project_specificity": 1.356203,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 10.772311,
+    "rule_en": "Within `src/_pytest`, functions whose names contain `pytest` should retain parameter or return type annotations.",
+    "rule_zh": "在 `src/_pytest` 范围内，名称包含 `pytest` 的函数应保留参数或返回值类型标注。",
+    "evidence": [
+      {
+        "file": "src/_pytest/cacheprovider.py",
+        "line": 262,
+        "entity_kind": "function",
+        "entity_name": "pytest_make_collect_report"
+      },
+      {
+        "file": "src/_pytest/cacheprovider.py",
+        "line": 313,
+        "entity_kind": "function",
+        "entity_name": "pytest_make_collect_report"
+      },
+      {
+        "file": "src/_pytest/cacheprovider.py",
+        "line": 357,
+        "entity_kind": "function",
+        "entity_name": "pytest_report_collectionfinish"
+      },
+      {
+        "file": "src/_pytest/cacheprovider.py",
+        "line": 362,
+        "entity_kind": "function",
+        "entity_name": "pytest_runtest_logreport"
+      },
+      {
+        "file": "src/_pytest/cacheprovider.py",
+        "line": 368,
+        "entity_kind": "function",
+        "entity_name": "pytest_collectreport"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-056",
+    "repository_id": "pytest",
+    "repository": "https://github.com/pytest-dev/pytest",
+    "commit": "fc9a7ef678f64d17f1c03b619f3842ea1d127e74",
+    "scope": "testing",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:result.assert_outcomes"
+    ],
+    "consequent": "call:pytester.makepyfile",
+    "category": "call",
+    "support_count": 81,
+    "applicable_count": 87,
+    "confidence": 0.931034,
+    "global_confidence": 0.202334,
+    "lift": 4.601482,
+    "validation_support_count": 19,
+    "validation_applicable_count": 24,
+    "validation_confidence": 0.791667,
+    "validation_wilson_lower_bound": 0.595292,
+    "generalization_stability": 0.860633,
+    "project_support_count": 763,
+    "project_applicable_count": 3771,
+    "project_confidence": 0.202334,
+    "other_project_support_count": 0,
+    "other_project_applicable_count": 9486,
+    "other_project_confidence": 0.0,
+    "project_specificity": 1921.238272,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 10.609761,
+    "rule_en": "Within `testing`, functions that already call `result.assert_outcomes` should call `pytester.makepyfile`.",
+    "rule_zh": "在 `testing` 范围内，已经调用 `result.assert_outcomes`的函数应调用 `pytester.makepyfile`。",
+    "evidence": [
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 355,
+        "entity_kind": "function",
+        "entity_name": "test_direct_addressing_selects_duplicates"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 368,
+        "entity_kind": "function",
+        "entity_name": "test_direct_addressing_selects_duplicates_1"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 381,
+        "entity_kind": "function",
+        "entity_name": "test_direct_addressing_selects_duplicates_2"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 559,
+        "entity_kind": "function",
+        "entity_name": "test_command_line_args_from_file"
+      },
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 1397,
+        "entity_kind": "function",
+        "entity_name": "test_error_on_async_function"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-057",
+    "repository_id": "pytest",
+    "repository": "https://github.com/pytest-dev/pytest",
+    "commit": "fc9a7ef678f64d17f1c03b619f3842ea1d127e74",
+    "scope": "testing/python",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [
+      "call:result.stdout.fnmatch_lines"
+    ],
+    "consequent": "call:pytester.runpytest",
+    "category": "call",
+    "support_count": 74,
+    "applicable_count": 77,
+    "confidence": 0.961039,
+    "global_confidence": 0.158844,
+    "lift": 6.050214,
+    "validation_support_count": 76,
+    "validation_applicable_count": 83,
+    "validation_confidence": 0.915663,
+    "validation_wilson_lower_bound": 0.836003,
+    "generalization_stability": 0.954624,
+    "project_support_count": 599,
+    "project_applicable_count": 3771,
+    "project_confidence": 0.158844,
+    "other_project_support_count": 0,
+    "other_project_applicable_count": 9486,
+    "other_project_confidence": 0.0,
+    "project_specificity": 1508.825868,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 9.999015,
+    "rule_en": "Within `testing/python`, functions that already call `result.stdout.fnmatch_lines` should call `pytester.runpytest`.",
+    "rule_zh": "在 `testing/python` 范围内，已经调用 `result.stdout.fnmatch_lines`的函数应调用 `pytester.runpytest`。",
+    "evidence": [
+      {
+        "file": "testing/python/collect.py",
+        "line": 37,
+        "entity_kind": "function",
+        "entity_name": "test_import_duplicate"
+      },
+      {
+        "file": "testing/python/collect.py",
+        "line": 90,
+        "entity_kind": "function",
+        "entity_name": "test_invalid_test_module_name"
+      },
+      {
+        "file": "testing/python/collect.py",
+        "line": 118,
+        "entity_kind": "function",
+        "entity_name": "test_show_traceback_import_error"
+      },
+      {
+        "file": "testing/python/collect.py",
+        "line": 140,
+        "entity_kind": "function",
+        "entity_name": "test_show_traceback_import_error_unicode"
+      },
+      {
+        "file": "testing/python/collect.py",
+        "line": 160,
+        "entity_kind": "function",
+        "entity_name": "test_class_with_init_warning"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-058",
+    "repository_id": "pytest",
+    "repository": "https://github.com/pytest-dev/pytest",
+    "commit": "fc9a7ef678f64d17f1c03b619f3842ea1d127e74",
+    "scope": "testing",
+    "entity_kind": "module",
+    "name_token": null,
+    "requires": [
+      "import:pytest"
+    ],
+    "consequent": "import:_pytest",
+    "category": "import",
+    "support_count": 35,
+    "applicable_count": 35,
+    "confidence": 1.0,
+    "global_confidence": 0.509677,
+    "lift": 1.962025,
+    "validation_support_count": 12,
+    "validation_applicable_count": 14,
+    "validation_confidence": 0.857143,
+    "validation_wilson_lower_bound": 0.600581,
+    "generalization_stability": 0.857143,
+    "project_support_count": 79,
+    "project_applicable_count": 155,
+    "project_confidence": 0.509677,
+    "other_project_support_count": 3,
+    "other_project_applicable_count": 762,
+    "other_project_confidence": 0.003937,
+    "project_specificity": 97.324841,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 8.079097,
+    "rule_en": "Within `testing`, modules that already import `pytest` should import `_pytest`.",
+    "rule_zh": "在 `testing` 范围内，已经导入 `pytest`的模块应导入 `_pytest`。",
+    "evidence": [
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 15,
+        "entity_kind": "module",
+        "entity_name": "acceptance_test"
+      },
+      {
+        "file": "testing/conftest.py",
+        "line": 11,
+        "entity_kind": "module",
+        "entity_name": "conftest"
+      },
+      {
+        "file": "testing/deprecated_test.py",
+        "line": 7,
+        "entity_kind": "module",
+        "entity_name": "deprecated_test"
+      },
+      {
+        "file": "testing/test_argcomplete.py",
+        "line": 8,
+        "entity_kind": "module",
+        "entity_name": "test_argcomplete"
+      },
+      {
+        "file": "testing/test_assertrewrite.py",
+        "line": 26,
+        "entity_kind": "module",
+        "entity_name": "test_assertrewrite"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": [
+      "pytest:testing:module:name=*:requires=import:_pytest->import:pytest"
+    ]
+  },
+  {
+    "rule_id": "CRG-059",
+    "repository_id": "pytest",
+    "repository": "https://github.com/pytest-dev/pytest",
+    "commit": "fc9a7ef678f64d17f1c03b619f3842ea1d127e74",
+    "scope": "testing",
+    "entity_kind": "module",
+    "name_token": null,
+    "requires": [],
+    "consequent": "import:_pytest",
+    "category": "import",
+    "support_count": 37,
+    "applicable_count": 38,
+    "confidence": 0.973684,
+    "global_confidence": 0.509677,
+    "lift": 1.910393,
+    "validation_support_count": 12,
+    "validation_applicable_count": 14,
+    "validation_confidence": 0.857143,
+    "validation_wilson_lower_bound": 0.600581,
+    "generalization_stability": 0.883459,
+    "project_support_count": 79,
+    "project_applicable_count": 155,
+    "project_confidence": 0.509677,
+    "other_project_support_count": 3,
+    "other_project_applicable_count": 762,
+    "other_project_confidence": 0.003937,
+    "project_specificity": 97.324841,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 7.968899,
+    "rule_en": "Within `testing`, modules should import `_pytest`.",
+    "rule_zh": "在 `testing` 范围内，模块应导入 `_pytest`。",
+    "evidence": [
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 15,
+        "entity_kind": "module",
+        "entity_name": "acceptance_test"
+      },
+      {
+        "file": "testing/conftest.py",
+        "line": 11,
+        "entity_kind": "module",
+        "entity_name": "conftest"
+      },
+      {
+        "file": "testing/deprecated_test.py",
+        "line": 7,
+        "entity_kind": "module",
+        "entity_name": "deprecated_test"
+      },
+      {
+        "file": "testing/test_argcomplete.py",
+        "line": 8,
+        "entity_kind": "module",
+        "entity_name": "test_argcomplete"
+      },
+      {
+        "file": "testing/test_assertrewrite.py",
+        "line": 26,
+        "entity_kind": "module",
+        "entity_name": "test_assertrewrite"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-060",
+    "repository_id": "pytest",
+    "repository": "https://github.com/pytest-dev/pytest",
+    "commit": "fc9a7ef678f64d17f1c03b619f3842ea1d127e74",
+    "scope": "testing",
+    "entity_kind": "module",
+    "name_token": null,
+    "requires": [],
+    "consequent": "import:pytest",
+    "category": "import",
+    "support_count": 35,
+    "applicable_count": 38,
+    "confidence": 0.921053,
+    "global_confidence": 0.477419,
+    "lift": 1.929232,
+    "validation_support_count": 14,
+    "validation_applicable_count": 14,
+    "validation_confidence": 1.0,
+    "validation_wilson_lower_bound": 0.784683,
+    "generalization_stability": 0.921053,
+    "project_support_count": 74,
+    "project_applicable_count": 155,
+    "project_confidence": 0.477419,
+    "other_project_support_count": 354,
+    "other_project_applicable_count": 762,
+    "other_project_confidence": 0.464567,
+    "project_specificity": 1.028079,
+    "history_additions": 0,
+    "history_removals": 0,
+    "history_commits": 0,
+    "history_stability": null,
+    "score": 7.429799,
+    "rule_en": "Within `testing`, modules should import `pytest`.",
+    "rule_zh": "在 `testing` 范围内，模块应导入 `pytest`。",
+    "evidence": [
+      {
+        "file": "testing/acceptance_test.py",
+        "line": 19,
+        "entity_kind": "module",
+        "entity_name": "acceptance_test"
+      },
+      {
+        "file": "testing/conftest.py",
+        "line": 13,
+        "entity_kind": "module",
+        "entity_name": "conftest"
+      },
+      {
+        "file": "testing/deprecated_test.py",
+        "line": 11,
+        "entity_kind": "module",
+        "entity_name": "deprecated_test"
+      },
+      {
+        "file": "testing/test_argcomplete.py",
+        "line": 9,
+        "entity_kind": "module",
+        "entity_name": "test_argcomplete"
+      },
+      {
+        "file": "testing/test_assertrewrite.py",
+        "line": 41,
+        "entity_kind": "module",
+        "entity_name": "test_assertrewrite"
+      }
+    ],
+    "history_evidence": [],
+    "absorbed_rules": []
+  },
+  {
+    "rule_id": "CRG-061",
+    "repository_id": "requests",
+    "repository": "https://github.com/psf/requests",
+    "commit": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+    "scope": "src/requests",
+    "entity_kind": "function",
+    "name_token": null,
+    "requires": [],
+    "consequent": "annotation",
+    "category": "annotation",
+    "support_count": 121,
+    "applicable_count": 121,
+    "confidence": 1.0,
+    "global_confidence": 0.650538,
+    "lift": 1.53719,
+    "validation_support_count": 89,
+    "validation_applicable_count": 90,
+    "validation_confidence": 0.988889,
+    "validation_wilson_lower_bound": 0.939714,
+    "generalization_stability": 0.988889,
+    "project_support_count": 121,
+    "project_applicable_count": 186,
+    "project_confidence": 0.650538,
+    "other_project_support_count": 8551,
+    "other_project_applicable_count": 13071,
+    "other_project_confidence": 0.654196,
+    "project_specificity": 0.991995,
+    "history_additions": 1,
+    "history_removals": 0,
+    "history_commits": 1,
+    "history_stability": 0.666667,
+    "score": 11.620108,
+    "rule_en": "Within `src/requests`, functions should retain parameter or return type annotations.",
+    "rule_zh": "在 `src/requests` 范围内，函数应保留参数或返回值类型标注。",
+    "evidence": [
+      {
+        "file": "src/requests/__init__.py",
+        "line": 60,
+        "entity_kind": "function",
+        "entity_name": "check_compatibility"
+      },
+      {
+        "file": "src/requests/__init__.py",
+        "line": 99,
+        "entity_kind": "function",
+        "entity_name": "_check_cryptography"
+      },
+      {
+        "file": "src/requests/adapters.py",
+        "line": 66,
+        "entity_kind": "function",
+        "entity_name": "SOCKSProxyManager"
+      },
+      {
+        "file": "src/requests/adapters.py",
+        "line": 85,
+        "entity_kind": "function",
+        "entity_name": "_urllib3_request_context"
+      },
+      {
+        "file": "src/requests/adapters.py",
+        "line": 125,
+        "entity_kind": "function",
+        "entity_name": "__init__"
+      }
+    ],
+    "history_evidence": [
+      {
+        "repository_id": "requests",
+        "commit": "6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43",
+        "parent": "6f205ff422bccd5e4c4fc0b64c5f3e7df5181db6",
+        "path": "src/requests/_types.py",
+        "direction": "added",
+        "kind": "function",
+        "name": "has_read",
+        "scope": "src/requests",
+        "feature": "annotation",
+        "entity_existed": false,
+        "split": "train",
+        "line": 32,
+        "entity_occurrence": 0
+      }
+    ],
+    "absorbed_rules": [
+      "requests:src/requests:function:name=*:requires=call:getattr->annotation",
+      "requests:src/requests:function:name=*:requires=call:isinstance->annotation",
+      "requests:src/requests:function:name=*:requires=call:urlparse->annotation",
+      "requests:src/requests:function:name=*:requires=call:warnings.warn->annotation",
+      "requests:src/requests:function:name=dict:requires=*->annotation",
+      "requests:src/requests:function:name=header:requires=*->annotation"
+    ]
+  }
+]

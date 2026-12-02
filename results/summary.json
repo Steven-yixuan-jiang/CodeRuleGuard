@@ -1,0 +1,218 @@
+{
+  "topic": "Mining Project-Specific Coding Rules for Automated Code Review",
+  "python_version": "3.13.2",
+  "repository_count": 6,
+  "repositories": [
+    {
+      "id": "requests",
+      "repository": "psf/requests",
+      "commit": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+      "parsed_files": 35,
+      "transaction_count": 841,
+      "train_files": 19,
+      "validation_files": 10,
+      "test_files": 6,
+      "parse_failures": [],
+      "candidate_rule_count": 74
+    },
+    {
+      "id": "flask",
+      "repository": "pallets/flask",
+      "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+      "parsed_files": 82,
+      "transaction_count": 1702,
+      "train_files": 46,
+      "validation_files": 25,
+      "test_files": 11,
+      "parse_failures": [],
+      "candidate_rule_count": 178
+    },
+    {
+      "id": "httpx",
+      "repository": "encode/httpx",
+      "commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+      "parsed_files": 60,
+      "transaction_count": 1301,
+      "train_files": 40,
+      "validation_files": 13,
+      "test_files": 7,
+      "parse_failures": [],
+      "candidate_rule_count": 527
+    },
+    {
+      "id": "fastapi",
+      "repository": "fastapi/fastapi",
+      "commit": "a3260d49e97b0072c4c0c161d9f63cc3826584b5",
+      "parsed_files": 734,
+      "transaction_count": 7059,
+      "train_files": 447,
+      "validation_files": 178,
+      "test_files": 109,
+      "parse_failures": [],
+      "candidate_rule_count": 2723
+    },
+    {
+      "id": "pydantic",
+      "repository": "pydantic/pydantic",
+      "commit": "66ea4aff04c2f18cb79b79a4bd6b87db9f85c353",
+      "parsed_files": 367,
+      "transaction_count": 12497,
+      "train_files": 210,
+      "validation_files": 103,
+      "test_files": 54,
+      "parse_failures": [],
+      "candidate_rule_count": 2584
+    },
+    {
+      "id": "pytest",
+      "repository": "pytest-dev/pytest",
+      "commit": "fc9a7ef678f64d17f1c03b619f3842ea1d127e74",
+      "parsed_files": 274,
+      "transaction_count": 7690,
+      "train_files": 155,
+      "validation_files": 77,
+      "test_files": 42,
+      "parse_failures": [],
+      "candidate_rule_count": 1889
+    }
+  ],
+  "candidate_rule_count": 7975,
+  "quality_candidate_rule_count": 1279,
+  "deduplicated_candidate_rule_count": 1043,
+  "quality_thresholds": {
+    "min_train_confidence": 0.75,
+    "min_validation_confidence": 0.75,
+    "min_validation_applicable": 3,
+    "min_wilson_lower_bound": 0.4,
+    "project_specificity_weight": 0.05,
+    "dominance_tolerance": 0.02
+  },
+  "pruning": {
+    "eligible_before_pruning": 1279,
+    "reciprocal_pruned": 79,
+    "dominated_pruned": 157,
+    "eligible_after_pruning": 1043
+  },
+  "selected_rule_count": 61,
+  "selected_rules_by_repository": {
+    "fastapi": 12,
+    "flask": 12,
+    "httpx": 12,
+    "pydantic": 12,
+    "pytest": 12,
+    "requests": 1
+  },
+  "selected_rules_by_category": {
+    "call": 15,
+    "decorator": 9,
+    "import": 13,
+    "annotation": 16,
+    "async": 5,
+    "base": 3
+  },
+  "history": [
+    {
+      "repository": "psf/requests",
+      "pinned_commit": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+      "requested_commits": 80,
+      "available_commits": 80,
+      "parsed_commits": 80,
+      "skipped_large_commits": 0,
+      "changed_python_files": 77,
+      "parse_failures": 0,
+      "event_count": 562,
+      "train_event_count": 57,
+      "test_event_count": 505
+    },
+    {
+      "repository": "pallets/flask",
+      "pinned_commit": "49943b5a94413a530761350f04e896f76e8d620e",
+      "requested_commits": 80,
+      "available_commits": 80,
+      "parsed_commits": 80,
+      "skipped_large_commits": 0,
+      "changed_python_files": 142,
+      "parse_failures": 0,
+      "event_count": 629,
+      "train_event_count": 488,
+      "test_event_count": 141
+    },
+    {
+      "repository": "encode/httpx",
+      "pinned_commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+      "requested_commits": 80,
+      "available_commits": 80,
+      "parsed_commits": 80,
+      "skipped_large_commits": 0,
+      "changed_python_files": 114,
+      "parse_failures": 0,
+      "event_count": 644,
+      "train_event_count": 622,
+      "test_event_count": 22
+    }
+  ],
+  "synthetic_evaluation": {
+    "rule_count": 61,
+    "evaluated_rule_count": 35,
+    "rules_without_mutations": 26,
+    "test_applicable_pairs": 1856,
+    "test_support_pairs": 1764,
+    "true_positives": 476,
+    "false_positives": 22,
+    "false_negatives": 0,
+    "true_negatives": 454,
+    "precision": 0.955823,
+    "recall": 1.0,
+    "f1": 0.977413,
+    "mutation_failures": 0,
+    "balanced_negative_sampling": true,
+    "all_original_false_positives": 92,
+    "all_original_true_negatives": 1764,
+    "original_false_positive_rate": 0.049569
+  },
+  "history_evaluation": {
+    "inspected_event_rule_pairs": 13,
+    "inapplicable_before_change": 5,
+    "case_count": 8,
+    "successful_pairs": 8,
+    "pair_accuracy": 1.0
+  },
+  "bad_pattern_mining": {
+    "minimum_snapshot_occurrences": 2,
+    "minimum_history_corrections": 3,
+    "minimum_history_correction_confidence": 0.75,
+    "minimum_history_wilson_lower_bound": 0.3,
+    "missing_expected_count": 26,
+    "historically_removed_count": 5,
+    "pattern_count": 31,
+    "history_groups_considered": 213,
+    "history_groups_rejected_by_quality": 206,
+    "history_groups_rejected_as_good_rule_conflicts": 2
+  },
+  "bad_pattern_count": 31,
+  "bad_patterns_by_type": {
+    "missing_expected": 26,
+    "historically_removed": 5
+  },
+  "bad_patterns_by_repository": {
+    "fastapi": 3,
+    "flask": 4,
+    "httpx": 5,
+    "pydantic": 8,
+    "pytest": 11
+  },
+  "bad_pattern_evaluation": {
+    "pattern_count": 31,
+    "patterns_with_test_context": 25,
+    "patterns_with_test_recurrence": 13,
+    "test_context_count": 1844,
+    "test_recurrence_count": 88,
+    "test_recurrence_rate": 0.047722,
+    "missing_expected_history_case_count": 3,
+    "missing_expected_successful_history_cases": 3,
+    "historically_removed_test_corrections": 1,
+    "historically_removed_test_introductions": 0,
+    "historically_removed_test_direction_consistency": 1.0
+  },
+  "elapsed_seconds": 75.895
+}

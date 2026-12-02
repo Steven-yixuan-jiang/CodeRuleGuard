@@ -1,0 +1,115 @@
+{
+  "summary": {
+    "inspected_event_rule_pairs": 13,
+    "inapplicable_before_change": 5,
+    "case_count": 8,
+    "successful_pairs": 8,
+    "pair_accuracy": 1.0
+  },
+  "cases": [
+    {
+      "rule_id": "CRG-061",
+      "repository_id": "requests",
+      "commit": "561e4b6889f53584c39a67f8794c53a414f68481",
+      "parent": "8f6cda9969f4a98c45ea2922f6bcbefc02256202",
+      "path": "src/requests/__init__.py",
+      "entity": "_check_cryptography",
+      "entity_occurrence": 0,
+      "feature_added": "annotation",
+      "before_detected": true,
+      "after_clear": true,
+      "pair_success": true
+    },
+    {
+      "rule_id": "CRG-061",
+      "repository_id": "requests",
+      "commit": "561e4b6889f53584c39a67f8794c53a414f68481",
+      "parent": "8f6cda9969f4a98c45ea2922f6bcbefc02256202",
+      "path": "src/requests/__init__.py",
+      "entity": "check_compatibility",
+      "entity_occurrence": 0,
+      "feature_added": "annotation",
+      "before_detected": true,
+      "after_clear": true,
+      "pair_success": true
+    },
+    {
+      "rule_id": "CRG-061",
+      "repository_id": "requests",
+      "commit": "561e4b6889f53584c39a67f8794c53a414f68481",
+      "parent": "8f6cda9969f4a98c45ea2922f6bcbefc02256202",
+      "path": "src/requests/_internal_utils.py",
+      "entity": "to_native_string",
+      "entity_occurrence": 0,
+      "feature_added": "annotation",
+      "before_detected": true,
+      "after_clear": true,
+      "pair_success": true
+    },
+    {
+      "rule_id": "CRG-061",
+      "repository_id": "requests",
+      "commit": "561e4b6889f53584c39a67f8794c53a414f68481",
+      "parent": "8f6cda9969f4a98c45ea2922f6bcbefc02256202",
+      "path": "src/requests/_internal_utils.py",
+      "entity": "unicode_is_ascii",
+      "entity_occurrence": 0,
+      "feature_added": "annotation",
+      "before_detected": true,
+      "after_clear": true,
+      "pair_success": true
+    },
+    {
+      "rule_id": "CRG-061",
+      "repository_id": "requests",
+      "commit": "561e4b6889f53584c39a67f8794c53a414f68481",
+      "parent": "8f6cda9969f4a98c45ea2922f6bcbefc02256202",
+      "path": "src/requests/adapters.py",
+      "entity": "SOCKSProxyManager",
+      "entity_occurrence": 0,
+      "feature_added": "annotation",
+      "before_detected": true,
+      "after_clear": true,
+      "pair_success": true
+    },
+    {
+      "rule_id": "CRG-015",
+      "repository_id": "flask",
+      "commit": "12e95c93b488725f80753f34b2e0d24838ca4646",
+      "parent": "d3b78fd18a8d9e224cb9ef58a23cec9b1ffc9ce9",
+      "path": "tests/test_basic.py",
+      "entity": "index",
+      "entity_occurrence": 5,
+      "feature_added": "decorator:app.route",
+      "before_detected": true,
+      "after_clear": true,
+      "pair_success": true
+    },
+    {
+      "rule_id": "CRG-015",
+      "repository_id": "flask",
+      "commit": "12e95c93b488725f80753f34b2e0d24838ca4646",
+      "parent": "d3b78fd18a8d9e224cb9ef58a23cec9b1ffc9ce9",
+      "path": "tests/test_basic.py",
+      "entity": "index",
+      "entity_occurrence": 6,
+      "feature_added": "decorator:app.route",
+      "before_detected": true,
+      "after_clear": true,
+      "pair_success": true
+    },
+    {
+      "rule_id": "CRG-015",
+      "repository_id": "flask",
+      "commit": "12e95c93b488725f80753f34b2e0d24838ca4646",
+      "parent": "d3b78fd18a8d9e224cb9ef58a23cec9b1ffc9ce9",
+      "path": "tests/test_basic.py",
+      "entity": "index",
+      "entity_occurrence": 32,
+      "feature_added": "decorator:app.route",
+      "before_detected": true,
+      "after_clear": true,
+      "pair_success": true
+    }
+  ]
+}

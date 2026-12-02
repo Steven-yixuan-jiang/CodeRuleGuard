@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CodeRuleGuard Demo</title>
+  <style>
+    :root { --ink:#122033; --muted:#64748b; --line:#d9e1ea; --blue:#1769e0; --pale:#f4f7fb; --danger:#b42318; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:#edf2f8; }
+    header { padding:24px 32px; color:white; background:linear-gradient(120deg,#10233f,#1769e0); }
+    header h1 { margin:0 0 5px; font-size:28px; }
+    header p { margin:0; opacity:.84; }
+    .metrics { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; padding:18px 28px 0; }
+    .metric,.panel { background:white; border:1px solid var(--line); border-radius:12px; box-shadow:0 5px 18px rgba(27,50,83,.06); }
+    .metric { padding:13px 16px; }
+    .metric b { display:block; font-size:22px; }
+    .metric span { color:var(--muted); font-size:12px; }
+    main { display:grid; grid-template-columns:minmax(430px,1.15fr) minmax(390px,.85fr); gap:16px; padding:18px 28px 30px; }
+    .panel { padding:18px; min-width:0; }
+    h2 { margin:0 0 14px; font-size:18px; }
+    label { display:block; color:var(--muted); font-size:12px; font-weight:650; margin:11px 0 5px; }
+    select,input,textarea,button { width:100%; font:inherit; border-radius:8px; }
+    select,input,textarea { border:1px solid #cbd5e1; padding:9px 10px; background:white; }
+    textarea { min-height:470px; resize:vertical; font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; tab-size:4; }
+    .row { display:grid; grid-template-columns:1fr 1.45fr; gap:10px; }
+    .actions { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:12px; }
+    button { cursor:pointer; border:0; padding:10px 13px; font-weight:700; }
+    #review { color:white; background:var(--blue); }
+    #example { color:#164e94; background:#e8f1ff; }
+    .repair-actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:8px; }
+    .repair { width:auto; color:#164e94; background:#e8f1ff; padding:7px 10px; font-size:12px; }
+    .repair-deterministic { color:#17613b; background:#e7f7ee; }
+    .repair-all { color:white; background:#334155; }
+    #status { min-height:23px; margin:0 0 10px; color:var(--muted); font-size:13px; }
+    .finding { border:1px solid var(--line); border-left:4px solid var(--danger); border-radius:9px; padding:12px; margin:10px 0; }
+    .finding .top { display:flex; justify-content:space-between; gap:8px; align-items:center; }
+    .badge { color:#8a2018; background:#ffebe8; border-radius:999px; padding:3px 8px; font-size:11px; font-weight:750; }
+    .finding h3 { margin:7px 0 5px; font-size:14px; }
+    .finding p { margin:4px 0; font-size:13px; line-height:1.45; }
+    .finding code { color:#0f4e9b; }
+    #repairResults { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:10px; margin-top:12px; }
+    .repair-result { min-width:0; border:1px solid var(--line); border-radius:9px; padding:11px; background:#f8fafc; }
+    .repair-result h3 { margin:0 0 5px; font-size:14px; }
+    .repair-result p { margin:4px 0 8px; color:var(--muted); font-size:12px; }
+    .repair-result pre { max-height:270px; overflow:auto; margin:0; padding:10px; color:#dbeafe; background:#10233f; border-radius:8px; font:12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace; white-space:pre-wrap; }
+    .apply-repair { margin-top:8px; color:white; background:#18864b; }
+    .empty { padding:34px 10px; text-align:center; color:var(--muted); }
+    @media(max-width:950px) { main { grid-template-columns:1fr; } .metrics { grid-template-columns:1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CodeRuleGuard</h1>
+    <p>Project-specific rule mining and evidence-grounded code review</p>
+  </header>
+  <section class="metrics">
+    <div class="metric"><b id="ruleCount">—</b><span>mined rules</span></div>
+    <div class="metric"><b id="repoCount">—</b><span>pinned repositories</span></div>
+    <div class="metric"><b id="f1">—</b><span>mutation F1</span></div>
+    <div class="metric"><b id="fpr">—</b><span>independent-test alert rate</span></div>
+    <div class="metric"><b id="repairState">—</b><span>verified repair provider</span></div>
+  </section>
+  <main>
+    <section class="panel">
+      <h2>Review a Python change</h2>
+      <div class="row">
+        <div><label for="repo">Repository</label><select id="repo"></select></div>
+        <div><label for="path">Repository-relative path</label><input id="path" value="src/requests/api.py"></div>
+      </div>
+      <label for="source">Changed source</label>
+      <textarea id="source" spellcheck="false">def request(method, url, **kwargs):
+    return method, url, kwargs
+</textarea>
+      <div class="actions">
+        <button id="example">Load a mined-rule violation</button>
+        <button id="review">Run code review</button>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Evidence-grounded findings and repairs</h2>
+      <div id="status">Load an example or paste code, then run the reviewer.</div>
+      <div id="findings" class="empty">No review has been run.</div>
+      <div id="repairResults"></div>
+    </section>
+  </main>
+  <script>
+    let metadata = null;
+    let exampleIndex = 0;
+    const repairProposals = new Map();
+    const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const repairProviders = () => metadata?.repair_providers || [];
+    const providerLabel = provider => provider.id === 'qwen' ? `Qwen (${provider.model})` : provider.id === 'deterministic' ? 'Deterministic AST' : provider.model;
+    function clearRepairResults() {
+      repairProposals.clear();
+      document.querySelector('#repairResults').innerHTML = '';
+    }
+    async function initialize() {
+      metadata = await (await fetch('/api/metadata')).json();
+      const summary = metadata.summary;
+      document.querySelector('#ruleCount').textContent = summary.selected_rule_count ?? '—';
+      document.querySelector('#repoCount').textContent = summary.repository_count ?? '—';
+      document.querySelector('#f1').textContent = summary.synthetic_evaluation ? summary.synthetic_evaluation.f1.toFixed(3) : '—';
+      document.querySelector('#fpr').textContent = summary.synthetic_evaluation ? (100*summary.synthetic_evaluation.original_false_positive_rate).toFixed(1)+'%' : '—';
+      document.querySelector('#repairState').textContent = metadata.repair_enabled ? metadata.repair_model : 'advice only';
+      document.querySelector('#repo').innerHTML = metadata.repositories.map(x => `<option>${esc(x)}</option>`).join('');
+      if (metadata.repositories.includes('requests')) document.querySelector('#repo').value = 'requests';
+    }
+    document.querySelector('#example').onclick = () => {
+      const examples = metadata.examples || [];
+      if (!examples.length) return;
+      clearRepairResults();
+      const item = examples[exampleIndex++ % examples.length];
+      document.querySelector('#repo').value = item.repository_id;
+      document.querySelector('#path').value = item.path;
+      document.querySelector('#source').value = item.source;
+      document.querySelector('#status').textContent = `Loaded ${item.rule_id}: ${item.mutation}`;
+    };
+    document.querySelector('#review').onclick = async () => {
+      const status = document.querySelector('#status');
+      const target = document.querySelector('#findings');
+      clearRepairResults();
+      status.textContent = 'Reviewing AST features against applicable project rules…';
+      const response = await fetch('/api/review', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({repository_id:document.querySelector('#repo').value,path:document.querySelector('#path').value,source:document.querySelector('#source').value})});
+      const data = await response.json();
+      if (!response.ok) { status.textContent = data.error || 'Review failed.'; target.innerHTML=''; return; }
+      status.textContent = `${data.issue_count} issue(s): ${data.finding_count} rule and ${data.bad_pattern_finding_count} reverse-pattern finding(s).`;
+      const issues = [
+        ...data.findings.map(f => ({...f,target_id:f.rule_id,target_type:'rule',feature:f.rule,severity:f.severity})),
+        ...data.bad_pattern_findings.map(f => ({...f,target_id:f.pattern_id,target_type:'bad pattern',rule:f.pattern,confidence:f.score}))
+      ];
+      if (!issues.length) { target.className='empty'; target.textContent='No applicable rule or reverse-pattern issue was found.'; return; }
+      target.className='';
+      const providers = repairProviders();
+      target.innerHTML = issues.map(f => {
+        const line = f.entity_line || f.line;
+        const providerButtons = providers.map(provider => `<button class="repair repair-${esc(provider.id)}" data-repair-provider="${esc(provider.id)}" data-target-id="${esc(f.target_id)}" data-line="${line}">Generate ${esc(providerLabel(provider))} repair</button>`).join('');
+        const compareButton = providers.length > 1 ? `<button class="repair repair-all" data-repair-all="true" data-target-id="${esc(f.target_id)}" data-line="${line}">Compare both repairs</button>` : '';
+        const actions = providerButtons ? `<div class="repair-actions">${providerButtons}${compareButton}</div>` : '';
+        return `<article class="finding"><div class="top"><strong>${esc(f.target_id)} · line ${f.line}</strong><span class="badge">${esc(f.target_type)} · ${esc(f.severity)}</span></div><h3>${esc(f.entity_kind)} <code>${esc(f.entity_name)}</code></h3><p>${esc(f.rule)}</p><p>${esc(f.message)}</p><p><b>Score:</b> ${Number(f.confidence).toFixed(3)} · <b>Evidence:</b> ${(f.evidence||[]).slice(0,3).map(e=>`<code>${esc(e.file)}:${e.line}</code>`).join(', ')||'stored with target'}</p>${actions}</article>`;
+      }).join('');
+      target.querySelectorAll('[data-repair-provider]').forEach(button => {
+        button.onclick = () => requestRepair(button.dataset.targetId, Number(button.dataset.line), button.dataset.repairProvider);
+      });
+      target.querySelectorAll('[data-repair-all]').forEach(button => {
+        button.onclick = () => requestAllRepairs(button.dataset.targetId, Number(button.dataset.line));
+      });
+    };
+    function renderRepairResult(targetId, providerId, data) {
+      const provider = repairProviders().find(item => item.id === providerId) || {id:providerId,model:providerId};
+      const resultId = `repair-${providerId}-${targetId}`.replace(/[^A-Za-z0-9_-]/g, '-');
+      document.querySelector(`#${resultId}`)?.remove();
+      const card = document.createElement('article');
+      card.id = resultId;
+      card.className = 'repair-result';
+      const validated = data.status === 'validated';
+      const summary = validated
+        ? 'Validated: syntax, context, target resolution, new findings, and change size all passed.'
+        : data.status === 'error'
+          ? `Request failed: ${data.error || 'unknown error'}`
+          : `Rejected: ${(data.validation_errors || []).join('; ') || data.error || 'validation failed'}`;
+      card.innerHTML = `<h3>${esc(providerLabel(provider))} · ${esc(targetId)}</h3><p>${esc(summary)}</p><pre>${esc(data.diff || 'No diff was produced.')}</pre>${validated && data.replacement_source ? '<button class="apply-repair">Apply this validated patch</button>' : ''}`;
+      const key = `${targetId}:${providerId}`;
+      repairProposals.set(key, data);
+      const applyButton = card.querySelector('.apply-repair');
+      if (applyButton) {
+        applyButton.onclick = () => {
+          document.querySelector('#source').value = repairProposals.get(key).replacement_source;
+          document.querySelector('#status').textContent = `${providerLabel(provider)} patch applied to the editor. Run code review again to confirm the alert is cleared.`;
+        };
+      }
+      document.querySelector('#repairResults').appendChild(card);
+    }
+    async function requestRepair(targetId, line, providerId, sourceSnapshot = null, updateStatus = true) {
+      const status = document.querySelector('#status');
+      const provider = repairProviders().find(item => item.id === providerId) || {id:providerId,model:providerId};
+      if (updateStatus) status.textContent = `Generating and validating a ${providerLabel(provider)} repair for ${targetId}…`;
+      const response = await fetch('/api/repair', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({repository_id:document.querySelector('#repo').value,path:document.querySelector('#path').value,source:sourceSnapshot ?? document.querySelector('#source').value,target_id:targetId,line,repair_provider:providerId})});
+      const data = await response.json();
+      const result = response.ok ? data : {status:'error',error:data.error || 'Repair failed.'};
+      renderRepairResult(targetId, providerId, result);
+      if (updateStatus) status.textContent = result.status==='validated' ? `${providerLabel(provider)} repair for ${targetId} passed all local checks.` : `${providerLabel(provider)} repair for ${targetId} did not validate.`;
+      return result;
+    }
+    async function requestAllRepairs(targetId, line) {
+      const providers = repairProviders();
+      const status = document.querySelector('#status');
+      const sourceSnapshot = document.querySelector('#source').value;
+      clearRepairResults();
+      status.textContent = `Generating ${providers.length} repairs for ${targetId} from the same source snapshot…`;
+      const results = await Promise.all(providers.map(provider => requestRepair(targetId, line, provider.id, sourceSnapshot, false)));
+      const validated = results.filter(result => result.status === 'validated').length;
+      status.textContent = `${targetId}: ${validated}/${providers.length} repair paths passed all local checks. Choose a validated patch to apply.`;
+    }
+    initialize().catch(error => { document.querySelector('#status').textContent=error; });
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "requests",
+    "repository": "psf/requests",
+    "commit": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+    "history_enabled": true,
+    "history_commits": 80
+  },
+  {
+    "id": "flask",
+    "repository": "pallets/flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "history_enabled": true,
+    "history_commits": 80
+  },
+  {
+    "id": "httpx",
+    "repository": "encode/httpx",
+    "commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+    "history_enabled": true,
+    "history_commits": 80
+  },
+  {
+    "id": "fastapi",
+    "repository": "fastapi/fastapi",
+    "commit": "a3260d49e97b0072c4c0c161d9f63cc3826584b5",
+    "history_enabled": false,
+    "history_commits": 0
+  },
+  {
+    "id": "pydantic",
+    "repository": "pydantic/pydantic",
+    "commit": "66ea4aff04c2f18cb79b79a4bd6b87db9f85c353",
+    "history_enabled": false,
+    "history_commits": 0
+  },
+  {
+    "id": "pytest",
+    "repository": "pytest-dev/pytest",
+    "commit": "fc9a7ef678f64d17f1c03b619f3842ea1d127e74",
+    "history_enabled": false,
+    "history_commits": 0
+  }
+]

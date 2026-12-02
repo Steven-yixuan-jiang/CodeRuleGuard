@@ -1,0 +1,58 @@
+[
+  {
+    "setting": "scoped_frequency",
+    "rule_count": 140,
+    "validation_applicable": 4150,
+    "validation_support": 3462,
+    "validation_confidence": 0.834217,
+    "mean_lift": 2.606458
+  },
+  {
+    "setting": "scoped_frequency_strict",
+    "rule_count": 128,
+    "validation_applicable": 3005,
+    "validation_support": 2826,
+    "validation_confidence": 0.940433,
+    "mean_lift": 2.486414
+  },
+  {
+    "setting": "contextual_association",
+    "rule_count": 3242,
+    "validation_applicable": 23278,
+    "validation_support": 18641,
+    "validation_confidence": 0.800799,
+    "mean_lift": 39.686263
+  },
+  {
+    "setting": "all_static_candidates",
+    "rule_count": 3382,
+    "validation_applicable": 27428,
+    "validation_support": 22103,
+    "validation_confidence": 0.805855,
+    "mean_lift": 38.151322
+  },
+  {
+    "setting": "history_validated",
+    "rule_count": 13,
+    "validation_applicable": 356,
+    "validation_support": 325,
+    "validation_confidence": 0.912921,
+    "mean_lift": 14.64534
+  },
+  {
+    "setting": "quality_filtered",
+    "rule_count": 1279,
+    "validation_applicable": 18474,
+    "validation_support": 17578,
+    "validation_confidence": 0.951499,
+    "mean_lift": 18.546351
+  },
+  {
+    "setting": "quality_filtered_deduplicated",
+    "rule_count": 1043,
+    "validation_applicable": 16010,
+    "validation_support": 15237,
+    "validation_confidence": 0.951718,
+    "mean_lift": 18.440011
+  }
+]

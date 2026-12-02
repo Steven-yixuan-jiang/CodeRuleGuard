@@ -1,0 +1,8 @@
+setting,rule_count,validation_applicable,validation_support,validation_confidence,mean_lift
+scoped_frequency,140,4150,3462,0.834217,2.606458
+scoped_frequency_strict,128,3005,2826,0.940433,2.486414
+contextual_association,3242,23278,18641,0.800799,39.686263
+all_static_candidates,3382,27428,22103,0.805855,38.151322
+history_validated,13,356,325,0.912921,14.64534
+quality_filtered,1279,18474,17578,0.951499,18.546351
+quality_filtered_deduplicated,1043,16010,15237,0.951718,18.440011
