@@ -155,7 +155,7 @@ Recall 为 1 表明审查器识别了所有成功构造的目标违规。该结�
 
 核心流水线、Qwen 客户端和 Demo 都只使用 Python 标准库，要求 Python 3.12 以上和 Git。确定性完整流水线运行耗时 75.895 秒，不含网络下载；外部 Qwen 修复评测的 7 个固定样例整组耗时 6.333 秒。`scripts/fetch_data.py` 获取固定快照和历史，`scripts/run_pipeline.py` 生成确定性结果，`scripts/suggest_fixes.py` 生成修复建议或候选补丁，`scripts/evaluate_repairs.py` 执行固定修复评测，`scripts/serve_demo.py` 提供浏览器界面。
 
-40 项单元测试覆盖原有规则与坏模式链路，并新增历史删除型审查、统一修复目标、两类有效修复、删除前件逃避告警、级联新告警拒绝、超长输出拒绝、8k 默认预算、字面量换行规范化、局部编辑协议和确定性 AST 修复测试。确定性复现、Qwen API 冒烟测试和输出检查见 `docs/verification.md`。
+41 项单元测试覆盖原有规则与坏模式链路，并新增历史删除型审查、统一修复目标、两类有效修复、删除前件逃避告警、级联新告警拒绝、超长输出拒绝、8k 默认预算、字面量换行规范化、局部编辑协议和确定性 AST 修复测试。Qwen 与确定性 AST 的固定修复评测分别保存在 `results/qwen_repair_evaluation.json` 和 `results/deterministic_repair_evaluation.json`。
 
 ## 7. 结论与限制
 

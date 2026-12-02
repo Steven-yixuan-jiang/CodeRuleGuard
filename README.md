@@ -146,7 +146,7 @@ tests/                  regression tests
 demo/                   browser interface and screenshot
 results/                final machine-readable and human-readable results
 docs/                   methodology, experiment report, and demo guide
-poster/                 A1 project poster and editable source
+poster/                 A1 project poster in PDF and PNG formats
 ```
 
 ## Main Result Files

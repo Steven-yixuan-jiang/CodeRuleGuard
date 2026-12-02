@@ -130,7 +130,7 @@ Requests、Flask 和 HTTPX 分别固定在配置文件指定的 commit，并向�
 
 系统将好规则缺失和反向坏模式统一为 `RepairTarget`。好规则与 `missing_expected` 使用 `restore_missing`，历史删除型使用 `remove_present`。离线 `deterministic_ast` 提供导入、装饰器、类型标注、基类、异步声明、显式导出和占位符调用的结构补丁；无法推断缺失调用的参数或位置时返回拒绝候选。连接模型时，Qwen 只处理目标模块、类或函数片段并返回候选补丁。
 
-可选 Qwen 路径采用 OpenAI-compatible Chat Completions API。当前 cilab4 的 `qwen3-8b-sat` 服务提供 8192-token 总上下文，系统通过 AST 定位目标实体，默认发送最多 7,200 个字符的完整模块、类或函数片段，并预留 1,800 个输出 token。模型优先返回局部编辑：
+可选 Qwen 路径采用 OpenAI-compatible Chat Completions API。正式评测使用的 `qwen3-8b-sat` 服务提供 8192-token 总上下文，系统通过 AST 定位目标实体，默认发送最多 7,200 个字符的完整模块、类或函数片段，并预留 1,800 个输出 token。模型优先返回局部编辑：
 
 ```json
 {
